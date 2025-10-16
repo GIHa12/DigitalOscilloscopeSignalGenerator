@@ -1,0 +1,41 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'sys_clk'
+Slack : -4.158
+TNS   : -322.351
+
+Type  : Slow 1200mV 85C Model Hold 'sys_clk'
+Slack : 0.433
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'sys_clk'
+Slack : -3.201
+TNS   : -303.203
+
+Type  : Slow 1200mV 0C Model Setup 'sys_clk'
+Slack : -3.745
+TNS   : -284.332
+
+Type  : Slow 1200mV 0C Model Hold 'sys_clk'
+Slack : 0.400
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'sys_clk'
+Slack : -3.201
+TNS   : -303.203
+
+Type  : Fast 1200mV 0C Model Setup 'sys_clk'
+Slack : -1.192
+TNS   : -65.017
+
+Type  : Fast 1200mV 0C Model Hold 'sys_clk'
+Slack : 0.147
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'sys_clk'
+Slack : -3.000
+TNS   : -180.944
+
+------------------------------------------------------------

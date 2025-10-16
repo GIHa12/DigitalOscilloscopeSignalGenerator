@@ -1,0 +1,17 @@
+module key_control
+(
+	input wire			sys_clk		,
+	input	wire			sys_rst_n	,
+	input wire  [1:0]		key		, //一个控制波形，一个控制频率
+	
+	output reg	[3:0]	wave_select
+);
+
+
+
+
+
+
+
+
+endmodule

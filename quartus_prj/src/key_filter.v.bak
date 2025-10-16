@@ -1,0 +1,4 @@
+module key_fliter
+#(
+	parameter CNT_MAX = 20'd999_999;
+)
