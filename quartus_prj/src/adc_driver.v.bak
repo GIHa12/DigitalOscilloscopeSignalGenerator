@@ -1,0 +1,16 @@
+module adc_dirver(
+	input		wire				clk,
+	input		wire				sys_rst_n,
+	input		wire	[7:0]		adc_dat,
+	
+	output 	reg				adc_clk,
+	output 	reg				adc_done,
+	output	reg	[7:0]		adc_data
+);
+
+
+
+
+
+
+endmodule

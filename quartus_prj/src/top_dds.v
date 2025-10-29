@@ -3,8 +3,8 @@ module top_dds(
     input   wire            sys_rst_n   ,   //复位信号,低电平有效
     input   wire    [1:0]   key         ,   //输入2位按键
 
-    output  wire            dac_clk     ,   //输入DAC模块时钟
-    output  wire    [7:0]   dac_data        //输入DAC模块波形数据
+    output  wire            dac_clk     ,   //输出DAC模块时钟
+    output  wire    [7:0]   dac_data        //输出DAC模块波形数据
 
 );
 

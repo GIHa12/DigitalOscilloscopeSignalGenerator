@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at frequency_measure.v(10): object "done" differs only in case from object "DONE" in the same scope File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/frequency_measure.v Line: 10
+Info (10281): Verilog HDL Declaration information at div32.v(6): object "done" differs only in case from object "DONE" in the same scope File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/div32.v Line: 6

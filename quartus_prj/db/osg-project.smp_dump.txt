@@ -1,0 +1,17 @@
+
+State Machine - |top_osg_project|frequency_measure:frequency_measure_inst|state_curr
+Name state_curr.DONE state_curr.STATE4 state_curr.STATE3 state_curr.STATE2 state_curr.STATE1 state_curr.IDLE 
+state_curr.IDLE 0 0 0 0 0 0 
+state_curr.STATE1 0 0 0 0 1 1 
+state_curr.STATE2 0 0 0 1 0 1 
+state_curr.STATE3 0 0 1 0 0 1 
+state_curr.STATE4 0 1 0 0 0 1 
+state_curr.DONE 1 0 0 0 0 1 
+
+State Machine - |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|state_c
+Name state_c.INIT state_c.DONE state_c.CAL2 state_c.CAL1 state_c.IDLE 
+state_c.IDLE 0 0 0 0 0 
+state_c.CAL1 0 0 0 1 1 
+state_c.CAL2 0 0 1 0 1 
+state_c.DONE 0 1 0 0 1 
+state_c.INIT 1 0 0 0 1 

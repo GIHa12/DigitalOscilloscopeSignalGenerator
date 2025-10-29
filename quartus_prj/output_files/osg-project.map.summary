@@ -1,14 +1,14 @@
-Analysis & Synthesis Status : Successful - Thu Oct 16 14:14:14 2025
+Analysis & Synthesis Status : Successful - Wed Oct 29 10:39:13 2025
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 Revision Name : osg-project
-Top-level Entity Name : top_dds
+Top-level Entity Name : top_osg_project
 Family : Cyclone IV E
-Total logic elements : 156
-    Total combinational functions : 132
-    Dedicated logic registers : 133
-Total registers : 133
-Total pins : 13
+Total logic elements : 953
+    Total combinational functions : 862
+    Dedicated logic registers : 440
+Total registers : 440
+Total pins : 43
 Total virtual pins : 0
 Total memory bits : 131,072
 Embedded Multiplier 9-bit elements : 0
-Total PLLs : 0
+Total PLLs : 1

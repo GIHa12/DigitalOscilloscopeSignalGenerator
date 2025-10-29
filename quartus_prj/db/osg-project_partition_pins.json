@@ -4,6 +4,90 @@
 			"name" : "Top",
 			"pins" : [
 				{
+					"name" : "rgb565_tft[0]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[1]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[2]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[3]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[4]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[5]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[6]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[7]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[8]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[9]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[10]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[11]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[12]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[13]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[14]",
+					"strict" : false
+				},
+				{
+					"name" : "rgb565_tft[15]",
+					"strict" : false
+				},
+				{
+					"name" : "hsync",
+					"strict" : false
+				},
+				{
+					"name" : "vsync",
+					"strict" : false
+				},
+				{
+					"name" : "tft_de",
+					"strict" : false
+				},
+				{
+					"name" : "tft_bl",
+					"strict" : false
+				},
+				{
+					"name" : "adc_clk",
+					"strict" : false
+				},
+				{
 					"name" : "dac_clk",
 					"strict" : false
 				},
@@ -40,15 +124,19 @@
 					"strict" : false
 				},
 				{
-					"name" : "sys_clk",
-					"strict" : false
-				},
-				{
 					"name" : "sys_rst_n",
 					"strict" : false
 				},
 				{
+					"name" : "sys_clk",
+					"strict" : false
+				},
+				{
 					"name" : "key[0]",
+					"strict" : false
+				},
+				{
+					"name" : "adc_dat[7]",
 					"strict" : false
 				},
 				{

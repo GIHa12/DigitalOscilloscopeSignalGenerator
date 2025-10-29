@@ -1,0 +1,62 @@
+module freq_display (
+    input  wire        clk,
+    input  wire        rst_n,
+    input  wire [15:0] pix_x,
+    input  wire [15:0] pix_y,
+    input  wire [27:0] freq_bcd,    // 7位BCD频率信息
+    output reg  [15:0] pixel_data   // RGB565输出
+);
+
+    wire [3:0] char_index;
+    wire [15:0] font_row_data;
+    reg  [3:0]  char_id;
+    reg  [3:0]  x_in_char, y_in_char;
+    reg  [3:0]  show_char;
+
+    // 判定是否在显示区域
+    always @(*) begin
+        if (pix_y < 16 && pix_x < 128) begin
+            char_id    = pix_x / 16;
+            x_in_char  = pix_x % 16;
+            y_in_char  = pix_y[3:0];
+        end else begin
+            char_id    = 4'd15;  // 无效
+        end
+    end
+
+    // 选择显示字符
+    always @(*) begin
+        case (char_id)
+            0: show_char = freq_bcd[27:24]; // 百位
+            1: show_char = freq_bcd[23:20]; // 十位
+            2: show_char = freq_bcd[19:16]; // 个位
+            3: show_char = 4'd10;           // '.'
+            4: show_char = freq_bcd[15:12]; // 小数位
+            5: show_char = 4'd11;           // 'K'
+            6: show_char = 4'd12;           // 'H'
+            7: show_char = 4'd13;           // 'z'
+            default: show_char = 4'd15;
+        endcase
+    end
+
+    // 从字模ROM读取
+    font_rom font_inst (
+        .clk   (clk),
+        .char  (show_char),
+        .row   (y_in_char),
+        .data  (font_row_data)   // 每bit表示一个像素
+    );
+
+    // 输出像素
+    always @(*) begin
+        if (pix_y < 16 && pix_x < 128) begin
+            if (font_row_data[15 - x_in_char])
+                pixel_data = 16'hFFFF;   // 白色字符
+            else
+                pixel_data = 16'h001F;   // 蓝色背景
+        end else begin
+            pixel_data = 16'h0000;       // 其他区域黑
+        end
+    end
+
+endmodule

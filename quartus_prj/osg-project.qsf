@@ -38,7 +38,7 @@
 
 set_global_assignment -name FAMILY "Cyclone IV E"
 set_global_assignment -name DEVICE EP4CE10F17C8
-set_global_assignment -name TOP_LEVEL_ENTITY top_dds
+set_global_assignment -name TOP_LEVEL_ENTITY top_osg_project
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "10:46:45  OCTOBER 13, 2025"
 set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Standard Edition"
@@ -53,14 +53,6 @@ set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
 set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim (Verilog)"
 set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
 set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
-set_global_assignment -name QIP_FILE src/ip_core/rom.qip
-set_global_assignment -name VERILOG_FILE src/key_filter.v
-set_global_assignment -name VERILOG_FILE src/key_control.v
-set_global_assignment -name VERILOG_FILE src/dds.v
-set_global_assignment -name VERILOG_FILE src/top_dds.v
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_location_assignment PIN_E10 -to dac_clk
 set_location_assignment PIN_F10 -to dac_data[7]
 set_location_assignment PIN_C9 -to dac_data[6]
@@ -74,4 +66,57 @@ set_location_assignment PIN_M1 -to key[1]
 set_location_assignment PIN_M2 -to key[0]
 set_location_assignment PIN_E1 -to sys_clk
 set_location_assignment PIN_M15 -to sys_rst_n
+set_location_assignment PIN_L1 -to hsync
+set_location_assignment PIN_L3 -to tft_bl
+set_location_assignment PIN_L2 -to tft_clk
+set_location_assignment PIN_K1 -to tft_de
+set_location_assignment PIN_K2 -to vsync
+set_location_assignment PIN_G1 -to rgb565_tft[15]
+set_location_assignment PIN_F5 -to rgb565_tft[14]
+set_location_assignment PIN_F3 -to rgb565_tft[13]
+set_location_assignment PIN_F2 -to rgb565_tft[12]
+set_location_assignment PIN_F1 -to rgb565_tft[11]
+set_location_assignment PIN_E5 -to rgb565_tft[10]
+set_location_assignment PIN_D4 -to rgb565_tft[9]
+set_location_assignment PIN_J6 -to rgb565_tft[8]
+set_location_assignment PIN_K6 -to rgb565_tft[7]
+set_location_assignment PIN_L6 -to rgb565_tft[6]
+set_location_assignment PIN_J2 -to rgb565_tft[5]
+set_location_assignment PIN_J1 -to rgb565_tft[4]
+set_location_assignment PIN_L4 -to rgb565_tft[3]
+set_location_assignment PIN_K5 -to rgb565_tft[2]
+set_location_assignment PIN_G5 -to rgb565_tft[1]
+set_location_assignment PIN_G2 -to rgb565_tft[0]
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name VERILOG_FILE src/frequency_measure.v
+set_global_assignment -name VERILOG_FILE src/adc_driver.v
+set_global_assignment -name QIP_FILE src/ip_core/rom.qip
+set_global_assignment -name VERILOG_FILE src/key_filter.v
+set_global_assignment -name VERILOG_FILE src/key_control.v
+set_global_assignment -name VERILOG_FILE src/dds.v
+set_global_assignment -name VERILOG_FILE src/top_dds.v
+set_global_assignment -name VERILOG_FILE src/tft_ctrl.v
+set_global_assignment -name VERILOG_FILE src/tft_pic.v
+set_global_assignment -name QIP_FILE src/ip_core/pll.qip
+set_global_assignment -name VERILOG_FILE src/top_tfttest.v
+set_global_assignment -name VERILOG_FILE src/div32.v
+set_global_assignment -name VERILOG_FILE src/bin_to_bcd.v
+set_global_assignment -name VERILOG_FILE src/char_rom.v
+set_global_assignment -name VERILOG_FILE src/top_frequency_measure.v
+set_global_assignment -name VERILOG_FILE src/freq_display.v
+set_location_assignment PIN_A13 -to adc_clk
+set_location_assignment PIN_A12 -to adc_dat[7]
+set_location_assignment PIN_B12 -to adc_dat[6]
+set_location_assignment PIN_A11 -to adc_dat[5]
+set_location_assignment PIN_B11 -to adc_dat[4]
+set_location_assignment PIN_A15 -to adc_dat[3]
+set_location_assignment PIN_F9 -to adc_dat[2]
+set_location_assignment PIN_F11 -to adc_dat[1]
+set_location_assignment PIN_B9 -to adc_dat[0]
+set_global_assignment -name VERILOG_FILE src/top_osg_project.v
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name QIP_FILE src/ip_core/ram.qip
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
