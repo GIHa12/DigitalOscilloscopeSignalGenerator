@@ -17,8 +17,8 @@ module top_osg_project(
     output  wire  [7:0]   	dac_data        //输出DAC模块波形数据
 );
 
-
-
+//TODO:添加可调电阻改变频率的功能
+//TODO:添加示波器中的不同触发模式（上升沿触发，过零点触发），目前只有自动模式
 wire 					clk_24m		;
 wire            	tft_clk_33m ;  //TFT工作时钟,频率33MHz
 wire            	locked      ;   //PLL locked信号

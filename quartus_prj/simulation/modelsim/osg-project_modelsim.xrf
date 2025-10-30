@@ -22,6 +22,7 @@ source_file = 1, D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/q
 source_file = 1, D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v
 source_file = 1, D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/wavecache.v
 source_file = 1, D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v
+source_file = 1, D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v
 source_file = 1, d:/intelfpga/18.1/quartus/libraries/megafunctions/altpll.tdf
 source_file = 1, d:/intelfpga/18.1/quartus/libraries/megafunctions/aglobal181.inc
 source_file = 1, d:/intelfpga/18.1/quartus/libraries/megafunctions/stratix_pll.inc
