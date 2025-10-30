@@ -130,7 +130,7 @@ ram ram_inst(
 	.q          (rdram_data		),		//读取到的数据
 	
 	.wraddress  (wrram_addr		),	   //写地址
-	.wrclock    (clk_24m			),		//写时钟24MHz
+	.wrclock    (clk_24m		),		//写时钟24MHz
 	.wren       (wrena			),		//写使能
 	.data       (adc_data		)		//写入的数据
 );
