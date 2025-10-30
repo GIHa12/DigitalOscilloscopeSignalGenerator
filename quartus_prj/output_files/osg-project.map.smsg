@@ -1,2 +1,3 @@
 Info (10281): Verilog HDL Declaration information at frequency_measure.v(10): object "done" differs only in case from object "DONE" in the same scope File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/frequency_measure.v Line: 10
 Info (10281): Verilog HDL Declaration information at div32.v(6): object "done" differs only in case from object "DONE" in the same scope File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/div32.v Line: 6
+Warning (10268): Verilog HDL information at lcd_display.v(85): always construct contains both blocking and non-blocking assignments File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 85

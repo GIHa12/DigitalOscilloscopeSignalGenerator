@@ -1,5 +1,5 @@
 Analysis & Synthesis report for osg-project
-Wed Oct 29 10:39:13 2025
+Thu Oct 30 17:11:45 2025
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 
 
@@ -17,34 +17,41 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
   9. Analysis & Synthesis IP Cores Summary
  10. State Machine - |top_osg_project|frequency_measure:frequency_measure_inst|state_curr
  11. State Machine - |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|state_c
- 12. User-Specified and Inferred Latches
- 13. Registers Removed During Synthesis
- 14. General Register Statistics
- 15. Inverted Register Statistics
- 16. Multiplexer Restructuring Statistics (Restructuring Performed)
- 17. Source assignments for dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated
- 18. Source assignments for ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated
- 19. Parameter Settings for User Entity Instance: dds:dds_inst
- 20. Parameter Settings for User Entity Instance: dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component
- 21. Parameter Settings for User Entity Instance: key_control:key_control_inst
- 22. Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst0
- 23. Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst1
+ 12. State Machine - |top_osg_project|wavecache:wavecache_inst|state
+ 13. User-Specified and Inferred Latches
+ 14. Registers Removed During Synthesis
+ 15. Removed Registers Triggering Further Register Optimizations
+ 16. General Register Statistics
+ 17. Inverted Register Statistics
+ 18. Registers Added for RAM Pass-Through Logic
+ 19. Registers Packed Into Inferred Megafunctions
+ 20. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 21. Source assignments for dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated
+ 22. Source assignments for ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated
+ 23. Source assignments for wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0|altsyncram_hsd1:auto_generated
  24. Parameter Settings for User Entity Instance: pll:pll_inst|altpll:altpll_component
- 25. Parameter Settings for User Entity Instance: tft_ctrl:tft_ctrl_inst
- 26. Parameter Settings for User Entity Instance: ram:ram_inst|altsyncram:altsyncram_component
- 27. Parameter Settings for User Entity Instance: frequency_measure:frequency_measure_inst
- 28. Parameter Settings for User Entity Instance: frequency_measure:frequency_measure_inst|div32:u_div32
- 29. Parameter Settings for User Entity Instance: freq_display:freq_display_inst
- 30. altsyncram Parameter Settings by Entity Instance
- 31. altpll Parameter Settings by Entity Instance
- 32. Port Connectivity Checks: "freq_display:freq_display_inst"
- 33. Port Connectivity Checks: "frequency_measure:frequency_measure_inst|div32:u_div32"
- 34. Port Connectivity Checks: "frequency_measure:frequency_measure_inst"
- 35. Port Connectivity Checks: "ram:ram_inst"
- 36. Post-Synthesis Netlist Statistics for Top Partition
- 37. Elapsed Time Per Partition
- 38. Analysis & Synthesis Messages
- 39. Analysis & Synthesis Suppressed Messages
+ 25. Parameter Settings for User Entity Instance: key_control:key_control_inst
+ 26. Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst0
+ 27. Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst1
+ 28. Parameter Settings for User Entity Instance: dds:dds_inst
+ 29. Parameter Settings for User Entity Instance: dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component
+ 30. Parameter Settings for User Entity Instance: tft_ctrl:tft_ctrl_inst
+ 31. Parameter Settings for User Entity Instance: ram:ram_inst|altsyncram:altsyncram_component
+ 32. Parameter Settings for User Entity Instance: oscillogra:oscillogra_inst
+ 33. Parameter Settings for User Entity Instance: wavecache:wavecache_inst
+ 34. Parameter Settings for User Entity Instance: frequency_measure:frequency_measure_inst
+ 35. Parameter Settings for User Entity Instance: frequency_measure:frequency_measure_inst|div32:u_div32
+ 36. Parameter Settings for User Entity Instance: lcd_display:lcd_display_inst
+ 37. Parameter Settings for Inferred Entity Instance: wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0
+ 38. altpll Parameter Settings by Entity Instance
+ 39. altsyncram Parameter Settings by Entity Instance
+ 40. Port Connectivity Checks: "lcd_display:lcd_display_inst"
+ 41. Port Connectivity Checks: "frequency_measure:frequency_measure_inst|div32:u_div32"
+ 42. Port Connectivity Checks: "oscillogra:oscillogra_inst"
+ 43. Post-Synthesis Netlist Statistics for Top Partition
+ 44. Elapsed Time Per Partition
+ 45. Analysis & Synthesis Messages
+ 46. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -70,18 +77,18 @@ refer to the applicable agreement for further details.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed Oct 29 10:39:13 2025           ;
+; Analysis & Synthesis Status        ; Successful - Thu Oct 30 17:11:45 2025           ;
 ; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Standard Edition ;
 ; Revision Name                      ; osg-project                                     ;
 ; Top-level Entity Name              ; top_osg_project                                 ;
 ; Family                             ; Cyclone IV E                                    ;
-; Total logic elements               ; 953                                             ;
-;     Total combinational functions  ; 862                                             ;
-;     Dedicated logic registers      ; 440                                             ;
-; Total registers                    ; 440                                             ;
+; Total logic elements               ; 1,112                                           ;
+;     Total combinational functions  ; 986                                             ;
+;     Dedicated logic registers      ; 520                                             ;
+; Total registers                    ; 520                                             ;
 ; Total pins                         ; 43                                              ;
 ; Total virtual pins                 ; 0                                               ;
-; Total memory bits                  ; 131,072                                         ;
+; Total memory bits                  ; 139,264                                         ;
 ; Embedded Multiplier 9-bit elements ; 0                                               ;
 ; Total PLLs                         ; 1                                               ;
 +------------------------------------+-------------------------------------------------+
@@ -186,11 +193,13 @@ refer to the applicable agreement for further details.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.0%      ;
+;     Processor 2            ;   0.1%      ;
 ;     Processor 3            ;   0.0%      ;
 ;     Processor 4            ;   0.0%      ;
 ;     Processor 5            ;   0.0%      ;
-;     Processors 6-10        ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processors 8-10        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -210,14 +219,21 @@ refer to the applicable agreement for further details.
 ; src/div32.v                      ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/div32.v             ;         ;
 ; src/bin_to_bcd.v                 ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/bin_to_bcd.v        ;         ;
 ; src/char_rom.v                   ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/char_rom.v          ;         ;
-; src/freq_display.v               ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v      ;         ;
 ; src/top_osg_project.v            ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v   ;         ;
 ; src/ip_core/ram.v                ; yes             ; User Wizard-Generated File             ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/ram.v       ;         ;
+; src/oscillogra.v                 ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v        ;         ;
+; src/wavecache.v                  ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/wavecache.v         ;         ;
+; src/lcd_display.v                ; yes             ; User Verilog HDL File                  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v       ;         ;
+; altpll.tdf                       ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/altpll.tdf                                      ;         ;
+; aglobal181.inc                   ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/aglobal181.inc                                  ;         ;
+; stratix_pll.inc                  ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/stratix_pll.inc                                 ;         ;
+; stratixii_pll.inc                ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/stratixii_pll.inc                               ;         ;
+; cycloneii_pll.inc                ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/cycloneii_pll.inc                               ;         ;
+; db/pll_altpll1.v                 ; yes             ; Auto-Generated Megafunction            ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/pll_altpll1.v        ;         ;
 ; altsyncram.tdf                   ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/altsyncram.tdf                                  ;         ;
 ; stratix_ram_block.inc            ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/stratix_ram_block.inc                           ;         ;
 ; lpm_mux.inc                      ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/lpm_mux.inc                                     ;         ;
 ; lpm_decode.inc                   ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/lpm_decode.inc                                  ;         ;
-; aglobal181.inc                   ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/aglobal181.inc                                  ;         ;
 ; a_rdenreg.inc                    ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/a_rdenreg.inc                                   ;         ;
 ; altrom.inc                       ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/altrom.inc                                      ;         ;
 ; altram.inc                       ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/altram.inc                                      ;         ;
@@ -226,12 +242,8 @@ refer to the applicable agreement for further details.
 ; mif/wave_16384x8.mif             ; yes             ; Auto-Found Memory Initialization File  ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/mif/wave_16384x8.mif    ;         ;
 ; db/decode_c8a.tdf                ; yes             ; Auto-Generated Megafunction            ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/decode_c8a.tdf       ;         ;
 ; db/mux_3nb.tdf                   ; yes             ; Auto-Generated Megafunction            ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/mux_3nb.tdf          ;         ;
-; altpll.tdf                       ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/altpll.tdf                                      ;         ;
-; stratix_pll.inc                  ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/stratix_pll.inc                                 ;         ;
-; stratixii_pll.inc                ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/stratixii_pll.inc                               ;         ;
-; cycloneii_pll.inc                ; yes             ; Megafunction                           ; d:/intelfpga/18.1/quartus/libraries/megafunctions/cycloneii_pll.inc                               ;         ;
-; db/pll_altpll1.v                 ; yes             ; Auto-Generated Megafunction            ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/pll_altpll1.v        ;         ;
 ; db/altsyncram_3cm1.tdf           ; yes             ; Auto-Generated Megafunction            ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf  ;         ;
+; db/altsyncram_hsd1.tdf           ; yes             ; Auto-Generated Megafunction            ; D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_hsd1.tdf  ;         ;
 +----------------------------------+-----------------+----------------------------------------+---------------------------------------------------------------------------------------------------+---------+
 
 
@@ -240,24 +252,24 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+-----------------+
 ; Resource                                    ; Usage           ;
 +---------------------------------------------+-----------------+
-; Estimated Total logic elements              ; 953             ;
+; Estimated Total logic elements              ; 1,112           ;
 ;                                             ;                 ;
-; Total combinational functions               ; 862             ;
+; Total combinational functions               ; 986             ;
 ; Logic element usage by number of LUT inputs ;                 ;
-;     -- 4 input functions                    ; 345             ;
-;     -- 3 input functions                    ; 232             ;
-;     -- <=2 input functions                  ; 285             ;
+;     -- 4 input functions                    ; 421             ;
+;     -- 3 input functions                    ; 251             ;
+;     -- <=2 input functions                  ; 314             ;
 ;                                             ;                 ;
 ; Logic elements by mode                      ;                 ;
-;     -- normal mode                          ; 591             ;
-;     -- arithmetic mode                      ; 271             ;
+;     -- normal mode                          ; 699             ;
+;     -- arithmetic mode                      ; 287             ;
 ;                                             ;                 ;
-; Total registers                             ; 440             ;
-;     -- Dedicated logic registers            ; 440             ;
+; Total registers                             ; 520             ;
+;     -- Dedicated logic registers            ; 520             ;
 ;     -- I/O registers                        ; 0               ;
 ;                                             ;                 ;
 ; I/O pins                                    ; 43              ;
-; Total memory bits                           ; 131072          ;
+; Total memory bits                           ; 139264          ;
 ;                                             ;                 ;
 ; Embedded Multiplier 9-bit elements          ; 0               ;
 ;                                             ;                 ;
@@ -265,9 +277,9 @@ refer to the applicable agreement for further details.
 ;     -- PLLs                                 ; 1               ;
 ;                                             ;                 ;
 ; Maximum fan-out node                        ; sys_rst_n~input ;
-; Maximum fan-out                             ; 385             ;
-; Total fan-out                               ; 4678            ;
-; Average fan-out                             ; 3.33            ;
+; Maximum fan-out                             ; 434             ;
+; Total fan-out                               ; 5702            ;
+; Average fan-out                             ; 3.51            ;
 +---------------------------------------------+-----------------+
 
 
@@ -276,36 +288,45 @@ refer to the applicable agreement for further details.
 +-----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+-------------------+--------------+
 ; Compilation Hierarchy Node                    ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                    ; Entity Name       ; Library Name ;
 +-----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+-------------------+--------------+
-; |top_osg_project                              ; 862 (1)             ; 440 (0)                   ; 131072      ; 0            ; 0       ; 0         ; 43   ; 0            ; |top_osg_project                                                                                                       ; top_osg_project   ; work         ;
-;    |adc_driver:adc_driver_inst|               ; 3 (3)               ; 3 (3)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|adc_driver:adc_driver_inst                                                                            ; adc_driver        ; work         ;
+; |top_osg_project                              ; 986 (1)             ; 520 (0)                   ; 139264      ; 0            ; 0       ; 0         ; 43   ; 0            ; |top_osg_project                                                                                                       ; top_osg_project   ; work         ;
+;    |adc_driver:adc_driver_inst|               ; 2 (2)               ; 10 (10)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|adc_driver:adc_driver_inst                                                                            ; adc_driver        ; work         ;
 ;    |dds:dds_inst|                             ; 44 (36)             ; 60 (58)                   ; 131072      ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst                                                                                          ; dds               ; work         ;
 ;       |rom:rom_inst|                          ; 8 (0)               ; 2 (0)                     ; 131072      ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst|rom:rom_inst                                                                             ; rom               ; work         ;
 ;          |altsyncram:altsyncram_component|    ; 8 (0)               ; 2 (0)                     ; 131072      ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component                                             ; altsyncram        ; work         ;
 ;             |altsyncram_65a1:auto_generated|  ; 8 (0)               ; 2 (2)                     ; 131072      ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated              ; altsyncram_65a1   ; work         ;
 ;                |mux_3nb:mux2|                 ; 8 (8)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|mux_3nb:mux2 ; mux_3nb           ; work         ;
-;    |freq_display:freq_display_inst|           ; 273 (65)            ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|freq_display:freq_display_inst                                                                        ; freq_display      ; work         ;
-;       |char_rom:char_rom_inst|                ; 208 (208)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|freq_display:freq_display_inst|char_rom:char_rom_inst                                                 ; char_rom          ; work         ;
 ;    |frequency_measure:frequency_measure_inst| ; 370 (39)            ; 281 (69)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|frequency_measure:frequency_measure_inst                                                              ; frequency_measure ; work         ;
 ;       |bin_to_bcd:u_bin_to_bcd|               ; 92 (92)             ; 105 (105)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd                                      ; bin_to_bcd        ; work         ;
 ;       |div32:u_div32|                         ; 239 (239)           ; 107 (107)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32                                                ; div32             ; work         ;
 ;    |key_control:key_control_inst|             ; 87 (31)             ; 73 (31)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|key_control:key_control_inst                                                                          ; key_control       ; work         ;
 ;       |key_filter:key_filter_inst0|           ; 28 (28)             ; 21 (21)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst0                                              ; key_filter        ; work         ;
 ;       |key_filter:key_filter_inst1|           ; 28 (28)             ; 21 (21)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst1                                              ; key_filter        ; work         ;
+;    |lcd_display:lcd_display_inst|             ; 316 (111)           ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|lcd_display:lcd_display_inst                                                                          ; lcd_display       ; work         ;
+;       |char_rom:char_rom_inst|                ; 205 (205)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|lcd_display:lcd_display_inst|char_rom:char_rom_inst                                                   ; char_rom          ; work         ;
+;    |oscillogra:oscillogra_inst|               ; 29 (29)             ; 28 (28)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|oscillogra:oscillogra_inst                                                                            ; oscillogra        ; work         ;
 ;    |pll:pll_inst|                             ; 0 (0)               ; 1 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|pll:pll_inst                                                                                          ; pll               ; work         ;
 ;       |altpll:altpll_component|               ; 0 (0)               ; 1 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|pll:pll_inst|altpll:altpll_component                                                                  ; altpll            ; work         ;
 ;          |pll_altpll1:auto_generated|         ; 0 (0)               ; 1 (1)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|pll:pll_inst|altpll:altpll_component|pll_altpll1:auto_generated                                       ; pll_altpll1       ; work         ;
-;    |tft_ctrl:tft_ctrl_inst|                   ; 84 (84)             ; 22 (22)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|tft_ctrl:tft_ctrl_inst                                                                                ; tft_ctrl          ; work         ;
+;    |ram:ram_inst|                             ; 1 (0)               ; 1 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|ram:ram_inst                                                                                          ; ram               ; work         ;
+;       |altsyncram:altsyncram_component|       ; 1 (0)               ; 1 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|ram:ram_inst|altsyncram:altsyncram_component                                                          ; altsyncram        ; work         ;
+;          |altsyncram_3cm1:auto_generated|     ; 1 (1)               ; 1 (1)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated                           ; altsyncram_3cm1   ; work         ;
+;    |tft_ctrl:tft_ctrl_inst|                   ; 100 (100)           ; 22 (22)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|tft_ctrl:tft_ctrl_inst                                                                                ; tft_ctrl          ; work         ;
+;    |wavecache:wavecache_inst|                 ; 36 (36)             ; 40 (40)                   ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst                                                                              ; wavecache         ; work         ;
+;       |altsyncram:wave_mem_rtl_0|             ; 0 (0)               ; 0 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0                                                    ; altsyncram        ; work         ;
+;          |altsyncram_hsd1:auto_generated|     ; 0 (0)               ; 0 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0|altsyncram_hsd1:auto_generated                     ; altsyncram_hsd1   ; work         ;
 +-----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+-------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis RAM Summary                                                                                                                                                                                ;
-+-----------------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+--------+------------------------+
-; Name                                                                                                ; Type ; Mode ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF                    ;
-+-----------------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+--------+------------------------+
-; dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|ALTSYNCRAM ; AUTO ; ROM  ; 16384        ; 8            ; --           ; --           ; 131072 ; ./mif/wave_16384x8.mif ;
-+-----------------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+--------+------------------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                            ;
++-----------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+------------------------+
+; Name                                                                                                ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF                    ;
++-----------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+------------------------+
+; dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|ALTSYNCRAM ; AUTO ; ROM              ; 16384        ; 8            ; --           ; --           ; 131072 ; ./mif/wave_16384x8.mif ;
+; ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|ALTSYNCRAM              ; AUTO ; Simple Dual Port ; 512          ; 8            ; 512          ; 8            ; 4096   ; None                   ;
+; wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0|altsyncram_hsd1:auto_generated|ALTSYNCRAM        ; AUTO ; Simple Dual Port ; 512          ; 8            ; 512          ; 8            ; 4096   ; None                   ;
++-----------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+--------+------------------------+
 
 
 +--------------------------------------------------------------------------------------------------------------------------------+
@@ -348,48 +369,97 @@ Encoding Type:  One-Hot
 +--------------+--------------+--------------+--------------+--------------+----------------------+
 
 
-+----------------------------------------------------------------------------------------------------------------------+
-; User-Specified and Inferred Latches                                                                                  ;
-+----------------------------------------------------+----------------------------------------+------------------------+
-; Latch Name                                         ; Latch Enable Signal                    ; Free of Timing Hazards ;
-+----------------------------------------------------+----------------------------------------+------------------------+
-; freq_display:freq_display_inst|y_in_char[0]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|y_in_char[1]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|y_in_char[2]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|y_in_char[3]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|x_in_char[1]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|x_in_char[0]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|x_in_char[3]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; freq_display:freq_display_inst|x_in_char[2]        ; freq_display:freq_display_inst|always2 ; yes                    ;
-; Number of user-specified and inferred latches = 8  ;                                        ;                        ;
-+----------------------------------------------------+----------------------------------------+------------------------+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------+
+; State Machine - |top_osg_project|wavecache:wavecache_inst|state ;
++------------+------------+------------+--------------------------+
+; Name       ; state.DONE ; state.READ ; state.IDLE               ;
++------------+------------+------------+--------------------------+
+; state.IDLE ; 0          ; 0          ; 0                        ;
+; state.READ ; 0          ; 1          ; 1                        ;
+; state.DONE ; 1          ; 0          ; 1                        ;
++------------+------------+------------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; User-Specified and Inferred Latches                                                                                ;
++----------------------------------------------------+--------------------------------------+------------------------+
+; Latch Name                                         ; Latch Enable Signal                  ; Free of Timing Hazards ;
++----------------------------------------------------+--------------------------------------+------------------------+
+; lcd_display:lcd_display_inst|y_in_char[0]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|y_in_char[1]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|y_in_char[2]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|y_in_char[3]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|x_in_char[1]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|x_in_char[0]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|x_in_char[3]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; lcd_display:lcd_display_inst|x_in_char[2]          ; lcd_display:lcd_display_inst|always2 ; yes                    ;
+; Number of user-specified and inferred latches = 8  ;                                      ;                        ;
++----------------------------------------------------+--------------------------------------+------------------------+
 Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
 
 
-+------------------------------------------------------------------------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                                                                                             ;
-+------------------------------------------------------------------------------------------+-----------------------------------------------------+
-; Register name                                                                            ; Reason for Removal                                  ;
-+------------------------------------------------------------------------------------------+-----------------------------------------------------+
-; frequency_measure:frequency_measure_inst|div32:u_div32|temp_b[0..31]                     ; Stuck at GND due to stuck port data_in              ;
-; adc_driver:adc_driver_inst|adc_data[0..6]                                                ; Lost fanout                                         ;
-; ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|rden_b_store ; Lost fanout                                         ;
-; adc_driver:adc_driver_inst|adc_done                                                      ; Merged with adc_driver:adc_driver_inst|clk_div      ;
-; key_control:key_control_inst|f_ctrl[27,30]                                               ; Merged with key_control:key_control_inst|f_ctrl[31] ;
-; key_control:key_control_inst|f_ctrl[21,25,28]                                            ; Merged with key_control:key_control_inst|f_ctrl[29] ;
-; key_control:key_control_inst|f_ctrl[20]                                                  ; Merged with key_control:key_control_inst|f_ctrl[24] ;
-; key_control:key_control_inst|f_ctrl[18]                                                  ; Merged with key_control:key_control_inst|f_ctrl[19] ;
-; key_control:key_control_inst|f_ctrl[10]                                                  ; Merged with key_control:key_control_inst|f_ctrl[14] ;
-; key_control:key_control_inst|f_ctrl[31]                                                  ; Stuck at GND due to stuck port data_in              ;
-; frequency_measure:frequency_measure_inst|div32:u_div32|temp_b[32]                        ; Stuck at GND due to stuck port data_in              ;
-; key_control:key_control_inst|f_ctrl[3]                                                   ; Merged with key_control:key_control_inst|f_ctrl[4]  ;
-; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~5                         ; Lost fanout                                         ;
-; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~6                         ; Lost fanout                                         ;
-; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~7                         ; Lost fanout                                         ;
-; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~8                         ; Lost fanout                                         ;
-; frequency_measure:frequency_measure_inst|cnt_adc_digtal[31]                              ; Lost fanout                                         ;
-; Total Number of Removed Registers = 57                                                   ;                                                     ;
-+------------------------------------------------------------------------------------------+-----------------------------------------------------+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                             ;
++----------------------------------------------------------------------+---------------------------------------------------------+
+; Register name                                                        ; Reason for Removal                                      ;
++----------------------------------------------------------------------+---------------------------------------------------------+
+; frequency_measure:frequency_measure_inst|div32:u_div32|temp_b[0..31] ; Stuck at GND due to stuck port data_in                  ;
+; oscillogra:oscillogra_inst|adc_data_r1[7]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[7]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[6]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[6]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[5]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[5]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[4]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[4]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[3]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[3]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[2]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[2]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[1]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[1]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r1[0]                            ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|adc_data_r[0]                             ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|trigger_waiting                           ; Lost fanout                                             ;
+; oscillogra:oscillogra_inst|refresh_cache_flag                        ; Merged with oscillogra:oscillogra_inst|rdena            ;
+; adc_driver:adc_driver_inst|adc_done                                  ; Merged with adc_driver:adc_driver_inst|clk_div          ;
+; key_control:key_control_inst|f_ctrl[27,30]                           ; Merged with key_control:key_control_inst|f_ctrl[31]     ;
+; key_control:key_control_inst|f_ctrl[21,25,28]                        ; Merged with key_control:key_control_inst|f_ctrl[29]     ;
+; key_control:key_control_inst|f_ctrl[20]                              ; Merged with key_control:key_control_inst|f_ctrl[24]     ;
+; key_control:key_control_inst|f_ctrl[18]                              ; Merged with key_control:key_control_inst|f_ctrl[19]     ;
+; key_control:key_control_inst|f_ctrl[10]                              ; Merged with key_control:key_control_inst|f_ctrl[14]     ;
+; lcd_display:lcd_display_inst|pixel_data[2,11,13]                     ; Merged with lcd_display:lcd_display_inst|pixel_data[0]  ;
+; lcd_display:lcd_display_inst|pixel_data[1,3,4,14,15]                 ; Merged with lcd_display:lcd_display_inst|pixel_data[12] ;
+; lcd_display:lcd_display_inst|pixel_data[6,8]                         ; Merged with lcd_display:lcd_display_inst|pixel_data[5]  ;
+; lcd_display:lcd_display_inst|pixel_data[7,9]                         ; Merged with lcd_display:lcd_display_inst|pixel_data[10] ;
+; key_control:key_control_inst|f_ctrl[31]                              ; Stuck at GND due to stuck port data_in                  ;
+; frequency_measure:frequency_measure_inst|div32:u_div32|temp_b[32]    ; Stuck at GND due to stuck port data_in                  ;
+; key_control:key_control_inst|f_ctrl[3]                               ; Merged with key_control:key_control_inst|f_ctrl[4]      ;
+; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~5     ; Lost fanout                                             ;
+; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~6     ; Lost fanout                                             ;
+; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~7     ; Lost fanout                                             ;
+; frequency_measure:frequency_measure_inst|div32:u_div32|state_c~8     ; Lost fanout                                             ;
+; wavecache:wavecache_inst|state~7                                     ; Lost fanout                                             ;
+; frequency_measure:frequency_measure_inst|cnt_adc_digtal[31]          ; Lost fanout                                             ;
+; Total Number of Removed Registers = 80                               ;                                                         ;
++----------------------------------------------------------------------+---------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                               ;
++-------------------------------------------+--------------------+------------------------------------------+
+; Register name                             ; Reason for Removal ; Registers Removed due to This Register   ;
++-------------------------------------------+--------------------+------------------------------------------+
+; oscillogra:oscillogra_inst|adc_data_r1[7] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[7] ;
+; oscillogra:oscillogra_inst|adc_data_r1[6] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[6] ;
+; oscillogra:oscillogra_inst|adc_data_r1[5] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[5] ;
+; oscillogra:oscillogra_inst|adc_data_r1[4] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[4] ;
+; oscillogra:oscillogra_inst|adc_data_r1[3] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[3] ;
+; oscillogra:oscillogra_inst|adc_data_r1[2] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[2] ;
+; oscillogra:oscillogra_inst|adc_data_r1[1] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[1] ;
+; oscillogra:oscillogra_inst|adc_data_r1[0] ; Lost Fanouts       ; oscillogra:oscillogra_inst|adc_data_r[0] ;
++-------------------------------------------+--------------------+------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -397,12 +467,12 @@ Note: All latches listed above may not be present at the end of synthesis due to
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 440   ;
-; Number of registers using Synchronous Clear  ; 85    ;
+; Total registers                              ; 520   ;
+; Number of registers using Synchronous Clear  ; 94    ;
 ; Number of registers using Synchronous Load   ; 32    ;
-; Number of registers using Asynchronous Clear ; 405   ;
+; Number of registers using Asynchronous Clear ; 457   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 298   ;
+; Number of registers using Clock Enable       ; 324   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -412,7 +482,10 @@ Note: All latches listed above may not be present at the end of synthesis due to
 +---------------------------------------------+---------+
 ; Inverted Register                           ; Fan out ;
 +---------------------------------------------+---------+
-; adc_driver:adc_driver_inst|clk_div          ; 5       ;
+; lcd_display:lcd_display_inst|pixel_data[12] ; 1       ;
+; lcd_display:lcd_display_inst|pixel_data[10] ; 1       ;
+; adc_driver:adc_driver_inst|clk_div          ; 13      ;
+; oscillogra:oscillogra_inst|state_curr[0]    ; 5       ;
 ; key_control:key_control_inst|wave_select[0] ; 2       ;
 ; key_control:key_control_inst|f_ctrl[16]     ; 1       ;
 ; key_control:key_control_inst|f_ctrl[14]     ; 2       ;
@@ -422,8 +495,52 @@ Note: All latches listed above may not be present at the end of synthesis due to
 ; key_control:key_control_inst|f_ctrl[7]      ; 1       ;
 ; key_control:key_control_inst|f_ctrl[1]      ; 1       ;
 ; key_control:key_control_inst|f_ctrl[0]      ; 1       ;
-; Total number of inverted registers = 10     ;         ;
+; Total number of inverted registers = 13     ;         ;
 +---------------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------------------+
+; Registers Added for RAM Pass-Through Logic                                                   ;
++----------------------------------------------------+-----------------------------------------+
+; Register Name                                      ; RAM Name                                ;
++----------------------------------------------------+-----------------------------------------+
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[0]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[1]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[2]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[3]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[4]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[5]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[6]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[7]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[8]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[9]  ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[10] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[11] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[12] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[13] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[14] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[15] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[16] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[17] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[18] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[19] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[20] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[21] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[22] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[23] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[24] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[25] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
+; wavecache:wavecache_inst|wave_mem_rtl_0_bypass[26] ; wavecache:wavecache_inst|wave_mem_rtl_0 ;
++----------------------------------------------------+-----------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                                                     ;
++-------------------------------------------------+-----------------------------------------+------+
+; Register Name                                   ; Megafunction                            ; Type ;
++-------------------------------------------------+-----------------------------------------+------+
+; lcd_display:lcd_display_inst|rdcache_addr[0..8] ; wavecache:wavecache_inst|wave_mem_rtl_0 ; RAM  ;
++-------------------------------------------------+-----------------------------------------+------+
 
 
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -431,25 +548,26 @@ Note: All latches listed above may not be present at the end of synthesis due to
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                      ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
-; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|cnt_adc_digtal[29]                    ;
-; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|cnt[4]                  ;
-; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |top_osg_project|tft_ctrl:tft_ctrl_inst|cnt_v[4]                                                ;
-; 3:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[20] ;
-; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |top_osg_project|key_control:key_control_inst|wave_select[1]                                    ;
-; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst0|cnt_20ms[3]           ;
-; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst1|cnt_20ms[9]           ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[58] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[54] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[51] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[46] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[44] ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|cnt_adc_digtal[15]                    ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|cnt[0]                  ;
+; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |top_osg_project|tft_ctrl:tft_ctrl_inst|cnt_v[1]                                                ;
+; 3:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[29] ;
+; 3:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |top_osg_project|oscillogra:oscillogra_inst|wraddr[8]                                           ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |top_osg_project|key_control:key_control_inst|wave_select[3]                                    ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst0|cnt_20ms[14]          ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst1|cnt_20ms[4]           ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[57] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[53] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[49] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[47] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[42] ;
 ; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[38] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[36] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[34] ;
 ; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[63] ;
-; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[38]              ;
-; 6:1                ; 31 bits   ; 124 LEs       ; 62 LEs               ; 62 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[9]               ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; No         ; |top_osg_project|freq_display:freq_display_inst|char_id[1]                                      ;
-; 16:1               ; 4 bits    ; 40 LEs        ; 32 LEs               ; 8 LEs                  ; No         ; |top_osg_project|freq_display:freq_display_inst|Mux3                                            ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[53]              ;
+; 6:1                ; 31 bits   ; 124 LEs       ; 62 LEs               ; 62 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[4]               ;
+; 16:1               ; 4 bits    ; 40 LEs        ; 32 LEs               ; 8 LEs                  ; No         ; |top_osg_project|lcd_display:lcd_display_inst|Mux0                                              ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |top_osg_project|wavecache:wavecache_inst|Selector1                                             ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
 
 
@@ -471,122 +589,13 @@ Note: All latches listed above may not be present at the end of synthesis due to
 +---------------------------------+--------------------+------+--------------------------------------+
 
 
-+---------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: dds:dds_inst           ;
-+----------------+----------------------------------+-----------------+
-; Parameter Name ; Value                            ; Type            ;
-+----------------+----------------------------------+-----------------+
-; sin_wave       ; 0001                             ; Unsigned Binary ;
-; squ_wave       ; 0010                             ; Unsigned Binary ;
-; tri_wave       ; 0100                             ; Unsigned Binary ;
-; saw_wave       ; 1000                             ; Unsigned Binary ;
-; FREQ_CTRL      ; 00000000000000001010011111000101 ; Unsigned Binary ;
-; PHASE_CTRL     ; 010000000000                     ; Unsigned Binary ;
-+----------------+----------------------------------+-----------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+--------------------------------------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component ;
-+------------------------------------+------------------------+------------------------------------------+
-; Parameter Name                     ; Value                  ; Type                                     ;
-+------------------------------------+------------------------+------------------------------------------+
-; BYTE_SIZE_BLOCK                    ; 8                      ; Untyped                                  ;
-; AUTO_CARRY_CHAINS                  ; ON                     ; AUTO_CARRY                               ;
-; IGNORE_CARRY_BUFFERS               ; OFF                    ; IGNORE_CARRY                             ;
-; AUTO_CASCADE_CHAINS                ; ON                     ; AUTO_CASCADE                             ;
-; IGNORE_CASCADE_BUFFERS             ; OFF                    ; IGNORE_CASCADE                           ;
-; WIDTH_BYTEENA                      ; 1                      ; Untyped                                  ;
-; OPERATION_MODE                     ; ROM                    ; Untyped                                  ;
-; WIDTH_A                            ; 8                      ; Signed Integer                           ;
-; WIDTHAD_A                          ; 14                     ; Signed Integer                           ;
-; NUMWORDS_A                         ; 16384                  ; Signed Integer                           ;
-; OUTDATA_REG_A                      ; CLOCK0                 ; Untyped                                  ;
-; ADDRESS_ACLR_A                     ; NONE                   ; Untyped                                  ;
-; OUTDATA_ACLR_A                     ; NONE                   ; Untyped                                  ;
-; WRCONTROL_ACLR_A                   ; NONE                   ; Untyped                                  ;
-; INDATA_ACLR_A                      ; NONE                   ; Untyped                                  ;
-; BYTEENA_ACLR_A                     ; NONE                   ; Untyped                                  ;
-; WIDTH_B                            ; 1                      ; Untyped                                  ;
-; WIDTHAD_B                          ; 1                      ; Untyped                                  ;
-; NUMWORDS_B                         ; 1                      ; Untyped                                  ;
-; INDATA_REG_B                       ; CLOCK1                 ; Untyped                                  ;
-; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                 ; Untyped                                  ;
-; RDCONTROL_REG_B                    ; CLOCK1                 ; Untyped                                  ;
-; ADDRESS_REG_B                      ; CLOCK1                 ; Untyped                                  ;
-; OUTDATA_REG_B                      ; UNREGISTERED           ; Untyped                                  ;
-; BYTEENA_REG_B                      ; CLOCK1                 ; Untyped                                  ;
-; INDATA_ACLR_B                      ; NONE                   ; Untyped                                  ;
-; WRCONTROL_ACLR_B                   ; NONE                   ; Untyped                                  ;
-; ADDRESS_ACLR_B                     ; NONE                   ; Untyped                                  ;
-; OUTDATA_ACLR_B                     ; NONE                   ; Untyped                                  ;
-; RDCONTROL_ACLR_B                   ; NONE                   ; Untyped                                  ;
-; BYTEENA_ACLR_B                     ; NONE                   ; Untyped                                  ;
-; WIDTH_BYTEENA_A                    ; 1                      ; Signed Integer                           ;
-; WIDTH_BYTEENA_B                    ; 1                      ; Untyped                                  ;
-; RAM_BLOCK_TYPE                     ; AUTO                   ; Untyped                                  ;
-; BYTE_SIZE                          ; 8                      ; Untyped                                  ;
-; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE              ; Untyped                                  ;
-; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ   ; Untyped                                  ;
-; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ   ; Untyped                                  ;
-; INIT_FILE                          ; ./mif/wave_16384x8.mif ; Untyped                                  ;
-; INIT_FILE_LAYOUT                   ; PORT_A                 ; Untyped                                  ;
-; MAXIMUM_DEPTH                      ; 0                      ; Untyped                                  ;
-; CLOCK_ENABLE_INPUT_A               ; BYPASS                 ; Untyped                                  ;
-; CLOCK_ENABLE_INPUT_B               ; NORMAL                 ; Untyped                                  ;
-; CLOCK_ENABLE_OUTPUT_A              ; BYPASS                 ; Untyped                                  ;
-; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                 ; Untyped                                  ;
-; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN        ; Untyped                                  ;
-; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN        ; Untyped                                  ;
-; ENABLE_ECC                         ; FALSE                  ; Untyped                                  ;
-; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                  ; Untyped                                  ;
-; WIDTH_ECCSTATUS                    ; 3                      ; Untyped                                  ;
-; DEVICE_FAMILY                      ; Cyclone IV E           ; Untyped                                  ;
-; CBXI_PARAMETER                     ; altsyncram_65a1        ; Untyped                                  ;
-+------------------------------------+------------------------+------------------------------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+---------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: key_control:key_control_inst ;
-+----------------+----------------------------------+-----------------------+
-; Parameter Name ; Value                            ; Type                  ;
-+----------------+----------------------------------+-----------------------+
-; sin_wave       ; 0001                             ; Unsigned Binary       ;
-; squ_wave       ; 0010                             ; Unsigned Binary       ;
-; tri_wave       ; 0100                             ; Unsigned Binary       ;
-; saw_wave       ; 1000                             ; Unsigned Binary       ;
-; fre_1Hz        ; 00000000000000000000000001010110 ; Unsigned Binary       ;
-; fre_100Hz      ; 00000000000000000010000110001110 ; Unsigned Binary       ;
-; fre_1KHz       ; 00000000000000010100111110001011 ; Unsigned Binary       ;
-; fre_10KHz      ; 00000000000011010001101101110001 ; Unsigned Binary       ;
-; fre_50KHz      ; 00000000010000011000100100110111 ; Unsigned Binary       ;
-; fre_100KHz     ; 00000000100000110001001001101110 ; Unsigned Binary       ;
-; fre_1MHz       ; 00000101000111101011100001010010 ; Unsigned Binary       ;
-; fre_10MHz      ; 00110011001100110011001100110011 ; Unsigned Binary       ;
-; CNT_MAX        ; 11110100001000111111             ; Unsigned Binary       ;
-+----------------+----------------------------------+-----------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+-------------------------------------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst0 ;
-+----------------+----------------------+---------------------------------------------------------------+
-; Parameter Name ; Value                ; Type                                                          ;
-+----------------+----------------------+---------------------------------------------------------------+
-; CNT_MAX        ; 11110100001000111111 ; Unsigned Binary                                               ;
-+----------------+----------------------+---------------------------------------------------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
-
-
-+-------------------------------------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst1 ;
-+----------------+----------------------+---------------------------------------------------------------+
-; Parameter Name ; Value                ; Type                                                          ;
-+----------------+----------------------+---------------------------------------------------------------+
-; CNT_MAX        ; 11110100001000111111 ; Unsigned Binary                                               ;
-+----------------+----------------------+---------------------------------------------------------------+
-Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
++----------------------------------------------------------------------------------------------------------+
+; Source assignments for wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0|altsyncram_hsd1:auto_generated ;
++---------------------------------+--------------------+------+--------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                         ;
++---------------------------------+--------------------+------+--------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                          ;
++---------------------------------+--------------------+------+--------------------------------------------+
 
 
 +-----------------------------------------------------------------------------------+
@@ -963,6 +972,124 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_control:key_control_inst ;
++----------------+----------------------------------+-----------------------+
+; Parameter Name ; Value                            ; Type                  ;
++----------------+----------------------------------+-----------------------+
+; sin_wave       ; 0001                             ; Unsigned Binary       ;
+; squ_wave       ; 0010                             ; Unsigned Binary       ;
+; tri_wave       ; 0100                             ; Unsigned Binary       ;
+; saw_wave       ; 1000                             ; Unsigned Binary       ;
+; fre_1Hz        ; 00000000000000000000000001010110 ; Unsigned Binary       ;
+; fre_100Hz      ; 00000000000000000010000110001110 ; Unsigned Binary       ;
+; fre_1KHz       ; 00000000000000010100111110001011 ; Unsigned Binary       ;
+; fre_10KHz      ; 00000000000011010001101101110001 ; Unsigned Binary       ;
+; fre_50KHz      ; 00000000010000011000100100110111 ; Unsigned Binary       ;
+; fre_100KHz     ; 00000000100000110001001001101110 ; Unsigned Binary       ;
+; fre_1MHz       ; 00000101000111101011100001010010 ; Unsigned Binary       ;
+; fre_10MHz      ; 00110011001100110011001100110011 ; Unsigned Binary       ;
+; CNT_MAX        ; 11110100001000111111             ; Unsigned Binary       ;
++----------------+----------------------------------+-----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst0 ;
++----------------+----------------------+---------------------------------------------------------------+
+; Parameter Name ; Value                ; Type                                                          ;
++----------------+----------------------+---------------------------------------------------------------+
+; CNT_MAX        ; 11110100001000111111 ; Unsigned Binary                                               ;
++----------------+----------------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_control:key_control_inst|key_filter:key_filter_inst1 ;
++----------------+----------------------+---------------------------------------------------------------+
+; Parameter Name ; Value                ; Type                                                          ;
++----------------+----------------------+---------------------------------------------------------------+
+; CNT_MAX        ; 11110100001000111111 ; Unsigned Binary                                               ;
++----------------+----------------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: dds:dds_inst           ;
++----------------+----------------------------------+-----------------+
+; Parameter Name ; Value                            ; Type            ;
++----------------+----------------------------------+-----------------+
+; sin_wave       ; 0001                             ; Unsigned Binary ;
+; squ_wave       ; 0010                             ; Unsigned Binary ;
+; tri_wave       ; 0100                             ; Unsigned Binary ;
+; saw_wave       ; 1000                             ; Unsigned Binary ;
+; FREQ_CTRL      ; 00000000000000001010011111000101 ; Unsigned Binary ;
+; PHASE_CTRL     ; 010000000000                     ; Unsigned Binary ;
++----------------+----------------------------------+-----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component ;
++------------------------------------+------------------------+------------------------------------------+
+; Parameter Name                     ; Value                  ; Type                                     ;
++------------------------------------+------------------------+------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                      ; Untyped                                  ;
+; AUTO_CARRY_CHAINS                  ; ON                     ; AUTO_CARRY                               ;
+; IGNORE_CARRY_BUFFERS               ; OFF                    ; IGNORE_CARRY                             ;
+; AUTO_CASCADE_CHAINS                ; ON                     ; AUTO_CASCADE                             ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                    ; IGNORE_CASCADE                           ;
+; WIDTH_BYTEENA                      ; 1                      ; Untyped                                  ;
+; OPERATION_MODE                     ; ROM                    ; Untyped                                  ;
+; WIDTH_A                            ; 8                      ; Signed Integer                           ;
+; WIDTHAD_A                          ; 14                     ; Signed Integer                           ;
+; NUMWORDS_A                         ; 16384                  ; Signed Integer                           ;
+; OUTDATA_REG_A                      ; CLOCK0                 ; Untyped                                  ;
+; ADDRESS_ACLR_A                     ; NONE                   ; Untyped                                  ;
+; OUTDATA_ACLR_A                     ; NONE                   ; Untyped                                  ;
+; WRCONTROL_ACLR_A                   ; NONE                   ; Untyped                                  ;
+; INDATA_ACLR_A                      ; NONE                   ; Untyped                                  ;
+; BYTEENA_ACLR_A                     ; NONE                   ; Untyped                                  ;
+; WIDTH_B                            ; 1                      ; Untyped                                  ;
+; WIDTHAD_B                          ; 1                      ; Untyped                                  ;
+; NUMWORDS_B                         ; 1                      ; Untyped                                  ;
+; INDATA_REG_B                       ; CLOCK1                 ; Untyped                                  ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                 ; Untyped                                  ;
+; RDCONTROL_REG_B                    ; CLOCK1                 ; Untyped                                  ;
+; ADDRESS_REG_B                      ; CLOCK1                 ; Untyped                                  ;
+; OUTDATA_REG_B                      ; UNREGISTERED           ; Untyped                                  ;
+; BYTEENA_REG_B                      ; CLOCK1                 ; Untyped                                  ;
+; INDATA_ACLR_B                      ; NONE                   ; Untyped                                  ;
+; WRCONTROL_ACLR_B                   ; NONE                   ; Untyped                                  ;
+; ADDRESS_ACLR_B                     ; NONE                   ; Untyped                                  ;
+; OUTDATA_ACLR_B                     ; NONE                   ; Untyped                                  ;
+; RDCONTROL_ACLR_B                   ; NONE                   ; Untyped                                  ;
+; BYTEENA_ACLR_B                     ; NONE                   ; Untyped                                  ;
+; WIDTH_BYTEENA_A                    ; 1                      ; Signed Integer                           ;
+; WIDTH_BYTEENA_B                    ; 1                      ; Untyped                                  ;
+; RAM_BLOCK_TYPE                     ; AUTO                   ; Untyped                                  ;
+; BYTE_SIZE                          ; 8                      ; Untyped                                  ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE              ; Untyped                                  ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ   ; Untyped                                  ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ   ; Untyped                                  ;
+; INIT_FILE                          ; ./mif/wave_16384x8.mif ; Untyped                                  ;
+; INIT_FILE_LAYOUT                   ; PORT_A                 ; Untyped                                  ;
+; MAXIMUM_DEPTH                      ; 0                      ; Untyped                                  ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS                 ; Untyped                                  ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                 ; Untyped                                  ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS                 ; Untyped                                  ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                 ; Untyped                                  ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN        ; Untyped                                  ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN        ; Untyped                                  ;
+; ENABLE_ECC                         ; FALSE                  ; Untyped                                  ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                  ; Untyped                                  ;
+; WIDTH_ECCSTATUS                    ; 3                      ; Untyped                                  ;
+; DEVICE_FAMILY                      ; Cyclone IV E           ; Untyped                                  ;
+; CBXI_PARAMETER                     ; altsyncram_65a1        ; Untyped                                  ;
++------------------------------------+------------------------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
 +---------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: tft_ctrl:tft_ctrl_inst ;
 +----------------+-------------+--------------------------------------+
@@ -1043,6 +1170,32 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++-------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: oscillogra:oscillogra_inst ;
++----------------+--------+-----------------------------------------------+
+; Parameter Name ; Value  ; Type                                          ;
++----------------+--------+-----------------------------------------------+
+; IDLE           ; 000001 ; Unsigned Binary                               ;
+; WRRAM          ; 000010 ; Unsigned Binary                               ;
+; FRE_T          ; 000100 ; Unsigned Binary                               ;
+; DELAY          ; 001000 ; Unsigned Binary                               ;
+; REFRESHCACHE   ; 010000 ; Unsigned Binary                               ;
+; DONE           ; 100000 ; Unsigned Binary                               ;
+; RAM_DEPTH      ; 512    ; Signed Integer                                ;
++----------------+--------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: wavecache:wavecache_inst ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; DATA_DEPTH     ; 512   ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
 +---------------------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: frequency_measure:frequency_measure_inst ;
 +----------------+----------------------------------+-----------------------------------+
@@ -1073,29 +1226,112 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
-+-----------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: freq_display:freq_display_inst ;
-+----------------+------------------+-----------------------------------------+
-; Parameter Name ; Value            ; Type                                    ;
-+----------------+------------------+-----------------------------------------+
-; H_VALID        ; 01100100000      ; Unsigned Binary                         ;
-; V_VALID        ; 00111100000      ; Unsigned Binary                         ;
-; RED            ; 1111100000000000 ; Unsigned Binary                         ;
-; ORANGE         ; 1111110000000000 ; Unsigned Binary                         ;
-; YELLOW         ; 1111111111100000 ; Unsigned Binary                         ;
-; GREEN          ; 0000011111100000 ; Unsigned Binary                         ;
-; CYAN           ; 0000011111111111 ; Unsigned Binary                         ;
-; BLUE           ; 0000000000011111 ; Unsigned Binary                         ;
-; PURPPLE        ; 1111100000011111 ; Unsigned Binary                         ;
-; BLACK          ; 0000000000000000 ; Unsigned Binary                         ;
-; WHITE          ; 1111111111111111 ; Unsigned Binary                         ;
-; GRAY           ; 1101011010011010 ; Unsigned Binary                         ;
-; CHAR_Y_BEGIN   ; 0000000000001010 ; Unsigned Binary                         ;
-; CHAR_Y_END     ; 0000000000011010 ; Unsigned Binary                         ;
-; CHAR_X_BEGIN   ; 0000000000000000 ; Unsigned Binary                         ;
-; CHAR_X_END     ; 0000000011000000 ; Unsigned Binary                         ;
-+----------------+------------------+-----------------------------------------+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: lcd_display:lcd_display_inst ;
++----------------+------------------+---------------------------------------+
+; Parameter Name ; Value            ; Type                                  ;
++----------------+------------------+---------------------------------------+
+; H_VALID        ; 01100100000      ; Unsigned Binary                       ;
+; V_VALID        ; 00111100000      ; Unsigned Binary                       ;
+; RED            ; 1111100000000000 ; Unsigned Binary                       ;
+; ORANGE         ; 1111110000000000 ; Unsigned Binary                       ;
+; YELLOW         ; 1111111111100000 ; Unsigned Binary                       ;
+; GREEN          ; 0000011111100000 ; Unsigned Binary                       ;
+; CYAN           ; 0000011111111111 ; Unsigned Binary                       ;
+; BLUE           ; 0000000000011111 ; Unsigned Binary                       ;
+; PURPPLE        ; 1111100000011111 ; Unsigned Binary                       ;
+; BLACK          ; 0000000000000000 ; Unsigned Binary                       ;
+; WHITE          ; 1111111111111111 ; Unsigned Binary                       ;
+; GRAY           ; 1101011010011010 ; Unsigned Binary                       ;
+; CHAR_Y_BEGIN   ; 0000000000001010 ; Unsigned Binary                       ;
+; CHAR_Y_END     ; 0000000000011010 ; Unsigned Binary                       ;
+; CHAR_X_BEGIN   ; 0000000000000000 ; Unsigned Binary                       ;
+; CHAR_X_END     ; 0000000011000000 ; Unsigned Binary                       ;
+; WAVE_X_BEGIN   ; 0000000010010000 ; Unsigned Binary                       ;
+; WAVE_X_END     ; 0000001010010000 ; Unsigned Binary                       ;
+; WAVE_Y_BEGIN   ; 0000000010000100 ; Unsigned Binary                       ;
+; WAVE_Y_END     ; 0000000110000100 ; Unsigned Binary                       ;
+; RAM_DEPTH      ; 512              ; Signed Integer                        ;
++----------------+------------------+---------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0 ;
++------------------------------------+----------------------+-----------------------------------------+
+; Parameter Name                     ; Value                ; Type                                    ;
++------------------------------------+----------------------+-----------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                 ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                          ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                 ;
+; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                                 ;
+; WIDTH_A                            ; 8                    ; Untyped                                 ;
+; WIDTHAD_A                          ; 9                    ; Untyped                                 ;
+; NUMWORDS_A                         ; 512                  ; Untyped                                 ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                 ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                 ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                 ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                 ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                 ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                 ;
+; WIDTH_B                            ; 8                    ; Untyped                                 ;
+; WIDTHAD_B                          ; 9                    ; Untyped                                 ;
+; NUMWORDS_B                         ; 512                  ; Untyped                                 ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                 ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                 ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                 ;
+; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                                 ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                 ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                 ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                 ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                 ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                 ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                 ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                 ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                 ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                                 ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                 ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                 ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                 ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                 ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                 ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                 ;
+; INIT_FILE                          ; UNUSED               ; Untyped                                 ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                 ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                 ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                                 ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                 ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                                 ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                 ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                 ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                 ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                 ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                 ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                 ;
+; DEVICE_FAMILY                      ; Cyclone IV E         ; Untyped                                 ;
+; CBXI_PARAMETER                     ; altsyncram_hsd1      ; Untyped                                 ;
++------------------------------------+----------------------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------+
+; altpll Parameter Settings by Entity Instance                         ;
++-------------------------------+--------------------------------------+
+; Name                          ; Value                                ;
++-------------------------------+--------------------------------------+
+; Number of entity instances    ; 1                                    ;
+; Entity Instance               ; pll:pll_inst|altpll:altpll_component ;
+;     -- OPERATION_MODE         ; NORMAL                               ;
+;     -- PLL_TYPE               ; AUTO                                 ;
+;     -- PRIMARY_CLOCK          ; INCLK0                               ;
+;     -- INCLK0_INPUT_FREQUENCY ; 20000                                ;
+;     -- INCLK1_INPUT_FREQUENCY ; 0                                    ;
+;     -- VCO_MULTIPLY_BY        ; 0                                    ;
+;     -- VCO_DIVIDE_BY          ; 0                                    ;
++-------------------------------+--------------------------------------+
 
 
 +-------------------------------------------------------------------------------------------------------+
@@ -1103,7 +1339,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------------------+-----------------------------------------------------------+
 ; Name                                      ; Value                                                     ;
 +-------------------------------------------+-----------------------------------------------------------+
-; Number of entity instances                ; 2                                                         ;
+; Number of entity instances                ; 3                                                         ;
 ; Entity Instance                           ; dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component ;
 ;     -- OPERATION_MODE                     ; ROM                                                       ;
 ;     -- WIDTH_A                            ; 8                                                         ;
@@ -1126,28 +1362,22 @@ Note: In order to hide this table in the UI and the text report file, please set
 ;     -- OUTDATA_REG_B                      ; CLOCK1                                                    ;
 ;     -- RAM_BLOCK_TYPE                     ; AUTO                                                      ;
 ;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                 ;
+; Entity Instance                           ; wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0        ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                 ;
+;     -- WIDTH_A                            ; 8                                                         ;
+;     -- NUMWORDS_A                         ; 512                                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                              ;
+;     -- WIDTH_B                            ; 8                                                         ;
+;     -- NUMWORDS_B                         ; 512                                                       ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                    ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                              ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                      ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                 ;
 +-------------------------------------------+-----------------------------------------------------------+
 
 
-+----------------------------------------------------------------------+
-; altpll Parameter Settings by Entity Instance                         ;
-+-------------------------------+--------------------------------------+
-; Name                          ; Value                                ;
-+-------------------------------+--------------------------------------+
-; Number of entity instances    ; 1                                    ;
-; Entity Instance               ; pll:pll_inst|altpll:altpll_component ;
-;     -- OPERATION_MODE         ; NORMAL                               ;
-;     -- PLL_TYPE               ; AUTO                                 ;
-;     -- PRIMARY_CLOCK          ; INCLK0                               ;
-;     -- INCLK0_INPUT_FREQUENCY ; 20000                                ;
-;     -- INCLK1_INPUT_FREQUENCY ; 0                                    ;
-;     -- VCO_MULTIPLY_BY        ; 0                                    ;
-;     -- VCO_DIVIDE_BY          ; 0                                    ;
-+-------------------------------+--------------------------------------+
-
-
 +------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "freq_display:freq_display_inst"                                                                                                                   ;
+; Port Connectivity Checks: "lcd_display:lcd_display_inst"                                                                                                                     ;
 +-------+-------+----------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 ; Port  ; Type  ; Severity ; Details                                                                                                                                           ;
 +-------+-------+----------+---------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -1177,23 +1407,18 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------+--------+----------+----------------------------------------------------+
 
 
-+----------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "frequency_measure:frequency_measure_inst"                                           ;
-+------+--------+----------+-------------------------------------------------------------------------------------+
-; Port ; Type   ; Severity ; Details                                                                             ;
-+------+--------+----------+-------------------------------------------------------------------------------------+
-; en   ; Input  ; Info     ; Explicitly unconnected                                                              ;
-; done ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+------+--------+----------+-------------------------------------------------------------------------------------+
-
-
-+----------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "ram:ram_inst"                                                                       ;
-+------+--------+----------+-------------------------------------------------------------------------------------+
-; Port ; Type   ; Severity ; Details                                                                             ;
-+------+--------+----------+-------------------------------------------------------------------------------------+
-; q    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+------+--------+----------+-------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "oscillogra:oscillogra_inst"                                                                        ;
++---------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                ; Type   ; Severity ; Details                                                                             ;
++---------------------+--------+----------+-------------------------------------------------------------------------------------+
+; trigger_mode        ; Input  ; Info     ; Stuck at GND                                                                        ;
+; trigger_level[6..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; trigger_level[7]    ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; en_fre              ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; trigger_detected    ; Output ; Info     ; Explicitly unconnected                                                              ;
+; trigger_armed       ; Output ; Info     ; Explicitly unconnected                                                              ;
++---------------------+--------+----------+-------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------+
@@ -1202,29 +1427,29 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 43                          ;
-; cycloneiii_ff         ; 440                         ;
-;     CLR               ; 130                         ;
+; cycloneiii_ff         ; 520                         ;
+;     CLR               ; 165                         ;
 ;     CLR SCLR          ; 8                           ;
 ;     CLR SLD           ; 1                           ;
-;     ENA               ; 32                          ;
-;     ENA CLR           ; 158                         ;
-;     ENA CLR SCLR      ; 77                          ;
+;     ENA               ; 41                          ;
+;     ENA CLR           ; 166                         ;
+;     ENA CLR SCLR      ; 86                          ;
 ;     ENA CLR SLD       ; 31                          ;
-;     plain             ; 3                           ;
-; cycloneiii_lcell_comb ; 866                         ;
-;     arith             ; 271                         ;
-;         2 data inputs ; 182                         ;
+;     plain             ; 22                          ;
+; cycloneiii_lcell_comb ; 990                         ;
+;     arith             ; 287                         ;
+;         2 data inputs ; 198                         ;
 ;         3 data inputs ; 89                          ;
-;     normal            ; 595                         ;
-;         1 data inputs ; 19                          ;
-;         2 data inputs ; 88                          ;
-;         3 data inputs ; 143                         ;
-;         4 data inputs ; 345                         ;
+;     normal            ; 703                         ;
+;         1 data inputs ; 21                          ;
+;         2 data inputs ; 99                          ;
+;         3 data inputs ; 162                         ;
+;         4 data inputs ; 421                         ;
 ; cycloneiii_pll        ; 1                           ;
-; cycloneiii_ram_block  ; 16                          ;
+; cycloneiii_ram_block  ; 32                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 20.90                       ;
-; Average LUT depth     ; 6.55                        ;
+; Max LUT depth         ; 21.00                       ;
+; Average LUT depth     ; 6.36                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1233,7 +1458,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:03     ;
+; Top            ; 00:00:05     ;
 +----------------+--------------+
 
 
@@ -1243,7 +1468,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
-    Info: Processing started: Wed Oct 29 10:38:56 2025
+    Info: Processing started: Thu Oct 30 17:11:24 2025
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off osg-project -c osg-project
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 10 of the 10 processors detected
@@ -1277,45 +1502,19 @@ Info (12021): Found 1 design units, including 1 entities, in source file src/cha
     Info (12023): Found entity 1: char_rom File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/char_rom.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file src/top_frequency_measure.v
     Info (12023): Found entity 1: top_frequency_measure File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_frequency_measure.v Line: 1
-Info (12021): Found 1 design units, including 1 entities, in source file src/freq_display.v
-    Info (12023): Found entity 1: freq_display File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file src/top_osg_project.v
     Info (12023): Found entity 1: top_osg_project File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file src/ip_core/ram.v
     Info (12023): Found entity 1: ram File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/ram.v Line: 39
+Info (12021): Found 1 design units, including 1 entities, in source file src/oscillogra.v
+    Info (12023): Found entity 1: oscillogra File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file src/wavecache.v
+    Info (12023): Found entity 1: wavecache File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/wavecache.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file src/lcd_display.v
+    Info (12023): Found entity 1: lcd_display File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 1
+Warning (10236): Verilog HDL Implicit Net warning at oscillogra.v(153): created implicit net for "adc_done_pulse" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 153
 Info (12127): Elaborating entity "top_osg_project" for the top level hierarchy
-Info (12128): Elaborating entity "dds" for hierarchy "dds:dds_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 36
-Info (10264): Verilog HDL Case Statement information at dds.v(41): all case item expressions in this case statement are onehot File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/dds.v Line: 41
-Info (12128): Elaborating entity "rom" for hierarchy "dds:dds_inst|rom:rom_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/dds.v Line: 75
-Info (12128): Elaborating entity "altsyncram" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/rom.v Line: 81
-Info (12130): Elaborated megafunction instantiation "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/rom.v Line: 81
-Info (12133): Instantiated megafunction "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component" with the following parameter: File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/rom.v Line: 81
-    Info (12134): Parameter "address_aclr_a" = "NONE"
-    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
-    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
-    Info (12134): Parameter "init_file" = "./mif/wave_16384x8.mif"
-    Info (12134): Parameter "intended_device_family" = "Cyclone IV E"
-    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
-    Info (12134): Parameter "lpm_type" = "altsyncram"
-    Info (12134): Parameter "numwords_a" = "16384"
-    Info (12134): Parameter "operation_mode" = "ROM"
-    Info (12134): Parameter "outdata_aclr_a" = "NONE"
-    Info (12134): Parameter "outdata_reg_a" = "CLOCK0"
-    Info (12134): Parameter "widthad_a" = "14"
-    Info (12134): Parameter "width_a" = "8"
-    Info (12134): Parameter "width_byteena_a" = "1"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_65a1.tdf
-    Info (12023): Found entity 1: altsyncram_65a1 File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_65a1.tdf Line: 31
-Info (12128): Elaborating entity "altsyncram_65a1" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated" File: d:/intelfpga/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12021): Found 1 design units, including 1 entities, in source file db/decode_c8a.tdf
-    Info (12023): Found entity 1: decode_c8a File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/decode_c8a.tdf Line: 22
-Info (12128): Elaborating entity "decode_c8a" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|decode_c8a:rden_decode" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_65a1.tdf Line: 40
-Info (12021): Found 1 design units, including 1 entities, in source file db/mux_3nb.tdf
-    Info (12023): Found entity 1: mux_3nb File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/mux_3nb.tdf Line: 22
-Info (12128): Elaborating entity "mux_3nb" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|mux_3nb:mux2" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_65a1.tdf Line: 41
-Info (12128): Elaborating entity "key_control" for hierarchy "key_control:key_control_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 47
-Info (12128): Elaborating entity "key_filter" for hierarchy "key_control:key_control_inst|key_filter:key_filter_inst0" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/key_control.v Line: 119
-Info (12128): Elaborating entity "pll" for hierarchy "pll:pll_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 70
+Info (12128): Elaborating entity "pll" for hierarchy "pll:pll_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 41
 Info (12128): Elaborating entity "altpll" for hierarchy "pll:pll_inst|altpll:altpll_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/pll.v Line: 107
 Info (12130): Elaborated megafunction instantiation "pll:pll_inst|altpll:altpll_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/pll.v Line: 107
 Info (12133): Instantiated megafunction "pll:pll_inst|altpll:altpll_component" with the following parameter: File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/pll.v Line: 107
@@ -1381,9 +1580,40 @@ Info (12133): Instantiated megafunction "pll:pll_inst|altpll:altpll_component" w
 Info (12021): Found 1 design units, including 1 entities, in source file db/pll_altpll1.v
     Info (12023): Found entity 1: pll_altpll1 File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/pll_altpll1.v Line: 30
 Info (12128): Elaborating entity "pll_altpll1" for hierarchy "pll:pll_inst|altpll:altpll_component|pll_altpll1:auto_generated" File: d:/intelfpga/18.1/quartus/libraries/megafunctions/altpll.tdf Line: 897
-Info (12128): Elaborating entity "tft_ctrl" for hierarchy "tft_ctrl:tft_ctrl_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 89
-Info (12128): Elaborating entity "adc_driver" for hierarchy "adc_driver:adc_driver_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 104
-Info (12128): Elaborating entity "ram" for hierarchy "ram:ram_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 121
+Info (12128): Elaborating entity "key_control" for hierarchy "key_control:key_control_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 60
+Info (12128): Elaborating entity "key_filter" for hierarchy "key_control:key_control_inst|key_filter:key_filter_inst0" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/key_control.v Line: 119
+Info (12128): Elaborating entity "dds" for hierarchy "dds:dds_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 71
+Info (10264): Verilog HDL Case Statement information at dds.v(41): all case item expressions in this case statement are onehot File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/dds.v Line: 41
+Info (12128): Elaborating entity "rom" for hierarchy "dds:dds_inst|rom:rom_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/dds.v Line: 75
+Info (12128): Elaborating entity "altsyncram" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/rom.v Line: 81
+Info (12130): Elaborated megafunction instantiation "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/rom.v Line: 81
+Info (12133): Instantiated megafunction "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component" with the following parameter: File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/rom.v Line: 81
+    Info (12134): Parameter "address_aclr_a" = "NONE"
+    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
+    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
+    Info (12134): Parameter "init_file" = "./mif/wave_16384x8.mif"
+    Info (12134): Parameter "intended_device_family" = "Cyclone IV E"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+    Info (12134): Parameter "numwords_a" = "16384"
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_reg_a" = "CLOCK0"
+    Info (12134): Parameter "widthad_a" = "14"
+    Info (12134): Parameter "width_a" = "8"
+    Info (12134): Parameter "width_byteena_a" = "1"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_65a1.tdf
+    Info (12023): Found entity 1: altsyncram_65a1 File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_65a1.tdf Line: 31
+Info (12128): Elaborating entity "altsyncram_65a1" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated" File: d:/intelfpga/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_c8a.tdf
+    Info (12023): Found entity 1: decode_c8a File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/decode_c8a.tdf Line: 22
+Info (12128): Elaborating entity "decode_c8a" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|decode_c8a:rden_decode" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_65a1.tdf Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_3nb.tdf
+    Info (12023): Found entity 1: mux_3nb File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/mux_3nb.tdf Line: 22
+Info (12128): Elaborating entity "mux_3nb" for hierarchy "dds:dds_inst|rom:rom_inst|altsyncram:altsyncram_component|altsyncram_65a1:auto_generated|mux_3nb:mux2" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_65a1.tdf Line: 41
+Info (12128): Elaborating entity "tft_ctrl" for hierarchy "tft_ctrl:tft_ctrl_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 100
+Info (12128): Elaborating entity "adc_driver" for hierarchy "adc_driver:adc_driver_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 114
+Info (12128): Elaborating entity "ram" for hierarchy "ram:ram_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 136
 Info (12128): Elaborating entity "altsyncram" for hierarchy "ram:ram_inst|altsyncram:altsyncram_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/ram.v Line: 93
 Info (12130): Elaborated megafunction instantiation "ram:ram_inst|altsyncram:altsyncram_component" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/ram.v Line: 93
 Info (12133): Instantiated megafunction "ram:ram_inst|altsyncram:altsyncram_component" with the following parameter: File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/ip_core/ram.v Line: 93
@@ -1409,73 +1639,109 @@ Info (12133): Instantiated megafunction "ram:ram_inst|altsyncram:altsyncram_comp
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_3cm1.tdf
     Info (12023): Found entity 1: altsyncram_3cm1 File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 27
 Info (12128): Elaborating entity "altsyncram_3cm1" for hierarchy "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated" File: d:/intelfpga/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "frequency_measure" for hierarchy "frequency_measure:frequency_measure_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 136
+Info (12128): Elaborating entity "oscillogra" for hierarchy "oscillogra:oscillogra_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 157
+Info (10264): Verilog HDL Case Statement information at oscillogra.v(68): all case item expressions in this case statement are onehot File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 68
+Warning (10230): Verilog HDL assignment warning at oscillogra.v(183): truncated value with size 32 to match size of target (9) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 183
+Warning (10230): Verilog HDL assignment warning at oscillogra.v(191): truncated value with size 10 to match size of target (9) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 191
+Warning (10230): Verilog HDL assignment warning at oscillogra.v(198): truncated value with size 32 to match size of target (9) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 198
+Warning (10230): Verilog HDL assignment warning at oscillogra.v(208): truncated value with size 10 to match size of target (9) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 208
+Warning (10230): Verilog HDL assignment warning at oscillogra.v(216): truncated value with size 32 to match size of target (9) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 216
+Warning (10230): Verilog HDL assignment warning at oscillogra.v(220): truncated value with size 32 to match size of target (9) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 220
+Warning (10240): Verilog HDL Always Construct warning at oscillogra.v(169): inferring latch(es) for variable "trigger_armed", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 169
+Info (10041): Inferred latch for "trigger_armed" at oscillogra.v(169) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/oscillogra.v Line: 169
+Info (12128): Elaborating entity "wavecache" for hierarchy "wavecache:wavecache_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 170
+Info (12128): Elaborating entity "frequency_measure" for hierarchy "frequency_measure:frequency_measure_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 182
 Info (12128): Elaborating entity "div32" for hierarchy "frequency_measure:frequency_measure_inst|div32:u_div32" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/frequency_measure.v Line: 102
 Warning (10230): Verilog HDL assignment warning at div32.v(58): truncated value with size 32 to match size of target (6) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/div32.v Line: 58
 Info (10264): Verilog HDL Case Statement information at div32.v(70): all case item expressions in this case statement are onehot File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/div32.v Line: 70
 Info (12128): Elaborating entity "bin_to_bcd" for hierarchy "frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/frequency_measure.v Line: 111
 Warning (10230): Verilog HDL assignment warning at bin_to_bcd.v(38): truncated value with size 32 to match size of target (7) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/bin_to_bcd.v Line: 38
-Info (12128): Elaborating entity "freq_display" for hierarchy "freq_display:freq_display_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 151
-Warning (10230): Verilog HDL assignment warning at freq_display.v(41): truncated value with size 16 to match size of target (4) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 41
-Warning (10240): Verilog HDL Always Construct warning at freq_display.v(37): inferring latch(es) for variable "temp", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 37
-Warning (10240): Verilog HDL Always Construct warning at freq_display.v(37): inferring latch(es) for variable "x_in_char", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 37
-Warning (10240): Verilog HDL Always Construct warning at freq_display.v(37): inferring latch(es) for variable "y_in_char", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 37
-Info (10041): Inferred latch for "y_in_char[0]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "y_in_char[1]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "y_in_char[2]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "y_in_char[3]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "x_in_char[0]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "x_in_char[1]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "x_in_char[2]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (10041): Inferred latch for "x_in_char[3]" at freq_display.v(43) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-Info (12128): Elaborating entity "char_rom" for hierarchy "freq_display:freq_display_inst|char_rom:char_rom_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 71
-Warning (14284): Synthesized away the following node(s):
-    Warning (14285): Synthesized away the following RAM node(s):
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[0]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 40
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[1]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 73
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[2]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 106
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[3]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 139
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[4]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 172
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[5]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 205
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[6]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 238
-        Warning (14320): Synthesized away node "ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated|q_b[7]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_3cm1.tdf Line: 271
+Info (12128): Elaborating entity "lcd_display" for hierarchy "lcd_display:lcd_display_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 195
+Warning (10230): Verilog HDL assignment warning at lcd_display.v(52): truncated value with size 16 to match size of target (4) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 52
+Warning (10240): Verilog HDL Always Construct warning at lcd_display.v(48): inferring latch(es) for variable "temp", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 48
+Warning (10240): Verilog HDL Always Construct warning at lcd_display.v(48): inferring latch(es) for variable "x_in_char", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 48
+Warning (10240): Verilog HDL Always Construct warning at lcd_display.v(48): inferring latch(es) for variable "y_in_char", which holds its previous value in one or more paths through the always construct File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 48
+Info (10041): Inferred latch for "y_in_char[0]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "y_in_char[1]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "y_in_char[2]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "y_in_char[3]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "x_in_char[0]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "x_in_char[1]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "x_in_char[2]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (10041): Inferred latch for "x_in_char[3]" at lcd_display.v(54) File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+Info (12128): Elaborating entity "char_rom" for hierarchy "lcd_display:lcd_display_inst|char_rom:char_rom_inst" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 82
+Warning (276020): Inferred RAM node "wavecache:wavecache_inst|wave_mem_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
 Info (276014): Found 1 instances of uninferred RAM logic
-    Info (276007): RAM logic "freq_display:freq_display_inst|char_rom:char_rom_inst|Ram0" is uninferred due to asynchronous read logic File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/char_rom.v Line: 7
+    Info (276007): RAM logic "lcd_display:lcd_display_inst|char_rom:char_rom_inst|Ram0" is uninferred due to asynchronous read logic File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/char_rom.v Line: 7
+Info (19000): Inferred 1 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "wavecache:wavecache_inst|wave_mem_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 8
+        Info (286033): Parameter WIDTHAD_A set to 9
+        Info (286033): Parameter NUMWORDS_A set to 512
+        Info (286033): Parameter WIDTH_B set to 8
+        Info (286033): Parameter WIDTHAD_B set to 9
+        Info (286033): Parameter NUMWORDS_B set to 512
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+Info (12130): Elaborated megafunction instantiation "wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0"
+Info (12133): Instantiated megafunction "wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "8"
+    Info (12134): Parameter "WIDTHAD_A" = "9"
+    Info (12134): Parameter "NUMWORDS_A" = "512"
+    Info (12134): Parameter "WIDTH_B" = "8"
+    Info (12134): Parameter "WIDTHAD_B" = "9"
+    Info (12134): Parameter "NUMWORDS_B" = "512"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_hsd1.tdf
+    Info (12023): Found entity 1: altsyncram_hsd1 File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/db/altsyncram_hsd1.tdf Line: 27
 Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
-Warning (13012): Latch freq_display:freq_display_inst|y_in_char[0] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
+Warning (13012): Latch lcd_display:lcd_display_inst|y_in_char[0] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
     Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_v[0] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 57
-Warning (13012): Latch freq_display:freq_display_inst|y_in_char[1] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
+Warning (13012): Latch lcd_display:lcd_display_inst|y_in_char[1] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
     Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_v[1] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 57
-Warning (13012): Latch freq_display:freq_display_inst|y_in_char[2] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
+Warning (13012): Latch lcd_display:lcd_display_inst|y_in_char[2] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_v[1] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 57
+Warning (13012): Latch lcd_display:lcd_display_inst|y_in_char[3] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
     Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_v[2] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 57
-Warning (13012): Latch freq_display:freq_display_inst|y_in_char[3] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/freq_display.v Line: 43
-    Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_v[2] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 57
-Info (13000): Registers with preset signals will power-up high File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/adc_driver.v Line: 11
+Warning (13012): Latch lcd_display:lcd_display_inst|x_in_char[1] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_h[10] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 45
+Warning (13012): Latch lcd_display:lcd_display_inst|x_in_char[0] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_h[10] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 45
+Warning (13012): Latch lcd_display:lcd_display_inst|x_in_char[3] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_h[10] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 45
+Warning (13012): Latch lcd_display:lcd_display_inst|x_in_char[2] has unsafe behavior File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 54
+    Warning (13013): Ports D and ENA on the latch are fed by the same signal tft_ctrl:tft_ctrl_inst|cnt_h[10] File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/tft_ctrl.v Line: 45
+Info (13000): Registers with preset signals will power-up high File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/lcd_display.v Line: 89
 Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 13 registers lost all their fanouts during netlist optimizations.
+Info (17049): 23 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/output_files/osg-project.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Warning (21074): Design contains 7 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "adc_dat[0]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-    Warning (15610): No output dependent on input pin "adc_dat[1]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-    Warning (15610): No output dependent on input pin "adc_dat[2]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-    Warning (15610): No output dependent on input pin "adc_dat[3]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-    Warning (15610): No output dependent on input pin "adc_dat[4]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-    Warning (15610): No output dependent on input pin "adc_dat[5]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-    Warning (15610): No output dependent on input pin "adc_dat[6]" File: D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/src/top_osg_project.v Line: 12
-Info (21057): Implemented 1013 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 1200 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 12 input pins
     Info (21059): Implemented 31 output pins
-    Info (21061): Implemented 953 logic cells
-    Info (21064): Implemented 16 RAM segments
+    Info (21061): Implemented 1124 logic cells
+    Info (21064): Implemented 32 RAM segments
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 34 warnings
-    Info: Peak virtual memory: 4844 megabytes
-    Info: Processing ended: Wed Oct 29 10:39:13 2025
-    Info: Elapsed time: 00:00:17
-    Info: Total CPU time (on all processors): 00:00:31
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 33 warnings
+    Info: Peak virtual memory: 4847 megabytes
+    Info: Processing ended: Thu Oct 30 17:11:45 2025
+    Info: Elapsed time: 00:00:21
+    Info: Total CPU time (on all processors): 00:00:36
 
 
 +------------------------------------------+

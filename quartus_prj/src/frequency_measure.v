@@ -1,5 +1,5 @@
 module frequency_measure(
-	 input           clk         ,
+	input           clk         ,
     input           rst_n       ,
     input           en          ,
     input   [7:0]   adc_data    ,
@@ -46,7 +46,7 @@ begin
     end
     else	begin
         case (state_curr)
-            IDLE : state_next <= (adc_done)?STATE1:IDLE;				  //TODO:后续再改为使用en使能
+            IDLE : state_next <=   (en)?STATE1:IDLE;		       
             STATE1 : state_next <= (!adc_digtal)?STATE2:STATE1;     //检测到<0
             STATE2 : state_next <= (adc_digtal)?STATE3:STATE2;      //检测到首次从<0转到>0的时候
             STATE3 : state_next <= (!adc_digtal)?STATE4:STATE3;     //state3状态下统计高电平(>0)的持续时间
