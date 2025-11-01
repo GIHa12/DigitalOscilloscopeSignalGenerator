@@ -90,7 +90,7 @@ always @(posedge clk or negedge rst_n) begin
             if (font_row_data[15 - x_in_char])
                 pixel_data <= WHITE;   // 白色字符
             else
-                pixel_data <= GRAY;   
+                pixel_data <= BLACK;   
         end else if(pix_y >= WAVE_Y_BEGIN && pix_y < WAVE_Y_END && pix_x >= WAVE_X_BEGIN && pix_x < WAVE_X_END && refresh_cache_flag == 1'b0) begin   //显示波形
             temp    = (pix_x - WAVE_X_BEGIN);
             rdcache_addr  = temp[8:0];

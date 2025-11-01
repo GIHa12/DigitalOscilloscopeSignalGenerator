@@ -1,12 +1,12 @@
-Fitter Status : Successful - Thu Oct 30 20:24:23 2025
+Fitter Status : Successful - Fri Oct 31 15:22:00 2025
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 Revision Name : osg-project
 Top-level Entity Name : top_osg_project
 Family : Cyclone IV E
 Device : EP4CE10F17C8
 Timing Models : Final
-Total logic elements : 1,068 / 10,320 ( 10 % )
-    Total combinational functions : 987 / 10,320 ( 10 % )
+Total logic elements : 1,073 / 10,320 ( 10 % )
+    Total combinational functions : 984 / 10,320 ( 10 % )
     Dedicated logic registers : 520 / 10,320 ( 5 % )
 Total registers : 520
 Total pins : 43 / 180 ( 24 % )

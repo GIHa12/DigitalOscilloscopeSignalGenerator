@@ -132,22 +132,6 @@
 					"strict" : false
 				},
 				{
-					"name" : "adc_dat[6]",
-					"strict" : false
-				},
-				{
-					"name" : "adc_dat[5]",
-					"strict" : false
-				},
-				{
-					"name" : "adc_dat[7]",
-					"strict" : false
-				},
-				{
-					"name" : "adc_dat[0]",
-					"strict" : false
-				},
-				{
 					"name" : "adc_dat[1]",
 					"strict" : false
 				},
@@ -156,11 +140,27 @@
 					"strict" : false
 				},
 				{
+					"name" : "adc_dat[6]",
+					"strict" : false
+				},
+				{
+					"name" : "adc_dat[5]",
+					"strict" : false
+				},
+				{
+					"name" : "adc_dat[0]",
+					"strict" : false
+				},
+				{
 					"name" : "adc_dat[4]",
 					"strict" : false
 				},
 				{
 					"name" : "adc_dat[3]",
+					"strict" : false
+				},
+				{
+					"name" : "adc_dat[7]",
 					"strict" : false
 				},
 				{

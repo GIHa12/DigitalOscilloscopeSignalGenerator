@@ -1,5 +1,5 @@
 Analysis & Synthesis report for osg-project
-Thu Oct 30 20:25:03 2025
+Fri Oct 31 15:22:28 2025
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 
 
@@ -77,13 +77,13 @@ refer to the applicable agreement for further details.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Thu Oct 30 20:25:03 2025           ;
+; Analysis & Synthesis Status        ; Successful - Fri Oct 31 15:22:28 2025           ;
 ; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Standard Edition ;
 ; Revision Name                      ; osg-project                                     ;
 ; Top-level Entity Name              ; top_osg_project                                 ;
 ; Family                             ; Cyclone IV E                                    ;
-; Total logic elements               ; 1,112                                           ;
-;     Total combinational functions  ; 986                                             ;
+; Total logic elements               ; 1,109                                           ;
+;     Total combinational functions  ; 983                                             ;
 ;     Dedicated logic registers      ; 520                                             ;
 ; Total registers                    ; 520                                             ;
 ; Total pins                         ; 43                                              ;
@@ -193,14 +193,11 @@ refer to the applicable agreement for further details.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.0%      ;
+;     Processor 2            ;   0.1%      ;
 ;     Processor 3            ;   0.0%      ;
 ;     Processor 4            ;   0.0%      ;
 ;     Processor 5            ;   0.0%      ;
-;     Processor 6            ;   0.0%      ;
-;     Processor 7            ;   0.0%      ;
-;     Processor 8            ;   0.0%      ;
-;     Processors 9-10        ;   0.0%      ;
+;     Processors 6-10        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -253,16 +250,16 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+-----------------+
 ; Resource                                    ; Usage           ;
 +---------------------------------------------+-----------------+
-; Estimated Total logic elements              ; 1,112           ;
+; Estimated Total logic elements              ; 1,109           ;
 ;                                             ;                 ;
-; Total combinational functions               ; 986             ;
+; Total combinational functions               ; 983             ;
 ; Logic element usage by number of LUT inputs ;                 ;
-;     -- 4 input functions                    ; 421             ;
-;     -- 3 input functions                    ; 251             ;
-;     -- <=2 input functions                  ; 314             ;
+;     -- 4 input functions                    ; 423             ;
+;     -- 3 input functions                    ; 236             ;
+;     -- <=2 input functions                  ; 324             ;
 ;                                             ;                 ;
 ; Logic elements by mode                      ;                 ;
-;     -- normal mode                          ; 699             ;
+;     -- normal mode                          ; 696             ;
 ;     -- arithmetic mode                      ; 287             ;
 ;                                             ;                 ;
 ; Total registers                             ; 520             ;
@@ -278,9 +275,9 @@ refer to the applicable agreement for further details.
 ;     -- PLLs                                 ; 1               ;
 ;                                             ;                 ;
 ; Maximum fan-out node                        ; sys_rst_n~input ;
-; Maximum fan-out                             ; 434             ;
-; Total fan-out                               ; 5702            ;
-; Average fan-out                             ; 3.51            ;
+; Maximum fan-out                             ; 435             ;
+; Total fan-out                               ; 5683            ;
+; Average fan-out                             ; 3.50            ;
 +---------------------------------------------+-----------------+
 
 
@@ -289,7 +286,7 @@ refer to the applicable agreement for further details.
 +-----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+-------------------+--------------+
 ; Compilation Hierarchy Node                    ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                    ; Entity Name       ; Library Name ;
 +-----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+-------------------+--------------+
-; |top_osg_project                              ; 986 (1)             ; 520 (0)                   ; 139264      ; 0            ; 0       ; 0         ; 43   ; 0            ; |top_osg_project                                                                                                       ; top_osg_project   ; work         ;
+; |top_osg_project                              ; 983 (1)             ; 520 (0)                   ; 139264      ; 0            ; 0       ; 0         ; 43   ; 0            ; |top_osg_project                                                                                                       ; top_osg_project   ; work         ;
 ;    |adc_driver:adc_driver_inst|               ; 2 (2)               ; 10 (10)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|adc_driver:adc_driver_inst                                                                            ; adc_driver        ; work         ;
 ;    |dds:dds_inst|                             ; 44 (36)             ; 60 (58)                   ; 131072      ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst                                                                                          ; dds               ; work         ;
 ;       |rom:rom_inst|                          ; 8 (0)               ; 2 (0)                     ; 131072      ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|dds:dds_inst|rom:rom_inst                                                                             ; rom               ; work         ;
@@ -302,8 +299,8 @@ refer to the applicable agreement for further details.
 ;    |key_control:key_control_inst|             ; 87 (31)             ; 73 (31)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|key_control:key_control_inst                                                                          ; key_control       ; work         ;
 ;       |key_filter:key_filter_inst0|           ; 28 (28)             ; 21 (21)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst0                                              ; key_filter        ; work         ;
 ;       |key_filter:key_filter_inst1|           ; 28 (28)             ; 21 (21)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst1                                              ; key_filter        ; work         ;
-;    |lcd_display:lcd_display_inst|             ; 316 (111)           ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|lcd_display:lcd_display_inst                                                                          ; lcd_display       ; work         ;
-;       |char_rom:char_rom_inst|                ; 205 (205)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|lcd_display:lcd_display_inst|char_rom:char_rom_inst                                                   ; char_rom          ; work         ;
+;    |lcd_display:lcd_display_inst|             ; 314 (105)           ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|lcd_display:lcd_display_inst                                                                          ; lcd_display       ; work         ;
+;       |char_rom:char_rom_inst|                ; 209 (209)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|lcd_display:lcd_display_inst|char_rom:char_rom_inst                                                   ; char_rom          ; work         ;
 ;    |oscillogra:oscillogra_inst|               ; 29 (29)             ; 28 (28)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|oscillogra:oscillogra_inst                                                                            ; oscillogra        ; work         ;
 ;    |pll:pll_inst|                             ; 0 (0)               ; 1 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|pll:pll_inst                                                                                          ; pll               ; work         ;
 ;       |altpll:altpll_component|               ; 0 (0)               ; 1 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|pll:pll_inst|altpll:altpll_component                                                                  ; altpll            ; work         ;
@@ -312,7 +309,7 @@ refer to the applicable agreement for further details.
 ;       |altsyncram:altsyncram_component|       ; 1 (0)               ; 1 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|ram:ram_inst|altsyncram:altsyncram_component                                                          ; altsyncram        ; work         ;
 ;          |altsyncram_3cm1:auto_generated|     ; 1 (1)               ; 1 (1)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|ram:ram_inst|altsyncram:altsyncram_component|altsyncram_3cm1:auto_generated                           ; altsyncram_3cm1   ; work         ;
 ;    |tft_ctrl:tft_ctrl_inst|                   ; 100 (100)           ; 22 (22)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|tft_ctrl:tft_ctrl_inst                                                                                ; tft_ctrl          ; work         ;
-;    |wavecache:wavecache_inst|                 ; 36 (36)             ; 40 (40)                   ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst                                                                              ; wavecache         ; work         ;
+;    |wavecache:wavecache_inst|                 ; 35 (35)             ; 40 (40)                   ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst                                                                              ; wavecache         ; work         ;
 ;       |altsyncram:wave_mem_rtl_0|             ; 0 (0)               ; 0 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0                                                    ; altsyncram        ; work         ;
 ;          |altsyncram_hsd1:auto_generated|     ; 0 (0)               ; 0 (0)                     ; 4096        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_osg_project|wavecache:wavecache_inst|altsyncram:wave_mem_rtl_0|altsyncram_hsd1:auto_generated                     ; altsyncram_hsd1   ; work         ;
 +-----------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+-------------------+--------------+
@@ -549,25 +546,25 @@ Note: All latches listed above may not be present at the end of synthesis due to
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                      ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
-; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|cnt_adc_digtal[15]                    ;
-; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|cnt[0]                  ;
-; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |top_osg_project|tft_ctrl:tft_ctrl_inst|cnt_v[1]                                                ;
-; 3:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[29] ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|cnt_adc_digtal[14]                    ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|cnt[1]                  ;
+; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |top_osg_project|tft_ctrl:tft_ctrl_inst|cnt_v[2]                                                ;
+; 3:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[28] ;
 ; 3:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |top_osg_project|oscillogra:oscillogra_inst|wraddr[8]                                           ;
-; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |top_osg_project|key_control:key_control_inst|wave_select[3]                                    ;
-; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst0|cnt_20ms[14]          ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |top_osg_project|key_control:key_control_inst|wave_select[1]                                    ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst0|cnt_20ms[2]           ;
 ; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top_osg_project|key_control:key_control_inst|key_filter:key_filter_inst1|cnt_20ms[4]           ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[57] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[53] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[59] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[55] ;
 ; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[49] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[47] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[42] ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[38] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[45] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[41] ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[39] ;
 ; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[34] ;
 ; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|bin_to_bcd:u_bin_to_bcd|shift_reg[63] ;
 ; 5:1                ; 32 bits   ; 96 LEs        ; 64 LEs               ; 32 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[53]              ;
-; 6:1                ; 31 bits   ; 124 LEs       ; 62 LEs               ; 62 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[4]               ;
-; 16:1               ; 4 bits    ; 40 LEs        ; 32 LEs               ; 8 LEs                  ; No         ; |top_osg_project|lcd_display:lcd_display_inst|Mux0                                              ;
+; 6:1                ; 31 bits   ; 124 LEs       ; 62 LEs               ; 62 LEs                 ; Yes        ; |top_osg_project|frequency_measure:frequency_measure_inst|div32:u_div32|temp_a[3]               ;
+; 16:1               ; 4 bits    ; 40 LEs        ; 32 LEs               ; 8 LEs                  ; No         ; |top_osg_project|lcd_display:lcd_display_inst|Mux1                                              ;
 ; 6:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |top_osg_project|wavecache:wavecache_inst|Selector1                                             ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------------------------------------------------------+
 
@@ -1437,20 +1434,20 @@ Note: In order to hide this table in the UI and the text report file, please set
 ;     ENA CLR SCLR      ; 86                          ;
 ;     ENA CLR SLD       ; 31                          ;
 ;     plain             ; 22                          ;
-; cycloneiii_lcell_comb ; 990                         ;
+; cycloneiii_lcell_comb ; 987                         ;
 ;     arith             ; 287                         ;
 ;         2 data inputs ; 198                         ;
 ;         3 data inputs ; 89                          ;
-;     normal            ; 703                         ;
-;         1 data inputs ; 21                          ;
-;         2 data inputs ; 99                          ;
-;         3 data inputs ; 162                         ;
-;         4 data inputs ; 421                         ;
+;     normal            ; 700                         ;
+;         1 data inputs ; 23                          ;
+;         2 data inputs ; 107                         ;
+;         3 data inputs ; 147                         ;
+;         4 data inputs ; 423                         ;
 ; cycloneiii_pll        ; 1                           ;
 ; cycloneiii_ram_block  ; 32                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 21.00                       ;
-; Average LUT depth     ; 6.36                        ;
+; Max LUT depth         ; 23.00                       ;
+; Average LUT depth     ; 6.86                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1469,7 +1466,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
-    Info: Processing started: Thu Oct 30 20:24:49 2025
+    Info: Processing started: Fri Oct 31 15:22:16 2025
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off osg-project -c osg-project
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 10 of the 10 processors detected
@@ -1734,17 +1731,17 @@ Info (17049): 23 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file D:/intelFPGA/Project/My-Digital-oscilloscope-signal-generator/quartus_prj/output_files/osg-project.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 1200 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 1199 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 12 input pins
     Info (21059): Implemented 31 output pins
-    Info (21061): Implemented 1124 logic cells
+    Info (21061): Implemented 1123 logic cells
     Info (21064): Implemented 32 RAM segments
     Info (21065): Implemented 1 PLLs
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 33 warnings
     Info: Peak virtual memory: 4846 megabytes
-    Info: Processing ended: Thu Oct 30 20:25:03 2025
-    Info: Elapsed time: 00:00:14
-    Info: Total CPU time (on all processors): 00:00:23
+    Info: Processing ended: Fri Oct 31 15:22:28 2025
+    Info: Elapsed time: 00:00:12
+    Info: Total CPU time (on all processors): 00:00:21
 
 
 +------------------------------------------+
